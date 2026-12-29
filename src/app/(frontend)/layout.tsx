@@ -15,8 +15,8 @@ const leagueGothic = League_Gothic({
 })
 
 export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+  description: 'Burguesía, restaurante de hamburguesas. Consulta la carta y reserva tu mesa.',
+  title: 'Burguesía',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
