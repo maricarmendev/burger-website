@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Burguesía</title>
+<meta name="claude:search" content="Sitio web del restaurante de hamburguesas Burguesía. Una hamburguesa enorme se arma con el scroll sobre fondo negro, delante del nombre en letras gigantes color vino, mientras pasan frases de venta a la izquierda. Incluye carta con foto, precios y formulario para solicitar mesa. Landing page elegante, burger restaurant website, scrollytelling.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=League+Gothic&display=swap">
+<style>
+/* Paleta: negro, vino, rosa pálido y blanco cálido. Un solo tema, siempre oscuro. */
+:root{color-scheme:dark;--vino:#7d1424;--vino2:#9c1c2f;--rosa:#f3c9c4;--blanco:#f7f5f1;--gx:max(5vw,20px);--d:"League Gothic",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}html{background:#000;scroll-padding-top:64px}
+body{margin:0;background:#000;color:var(--blanco);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 1em/.92 var(--d);text-transform:uppercase;margin:0;text-wrap:balance}p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+button,select{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer}select option{background:#111;color:#fff}
+.boton{display:inline-flex;align-items:center;min-height:54px;padding:13px 28px 11px;background:var(--vino);color:#fff;font:400 27px/1 var(--d);text-transform:uppercase;text-decoration:none}.boton:hover{background:var(--vino2)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}.num{white-space:nowrap;font-variant-numeric:tabular-nums}.muestra{font-size:14px;opacity:.75}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:fixed;z-index:20;inset:0 0 auto;height:64px;display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding:0 var(--gx);transition:background .3s}
+nav.solida{background:#000}nav a{text-decoration:none;font-weight:500;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .marca{margin-right:auto;font:400 32px/1 var(--d);text-transform:uppercase;transition:opacity .3s}nav .marca.no{opacity:0;pointer-events:none}
+.pista{height:560vh;position:relative}.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}.v{will-change:opacity}.stk h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stk::after{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(#000d,#0008 45%,transparent);pointer-events:none}
+.v{position:absolute;z-index:2;left:var(--gx);opacity:0;transition:opacity .45s}.v.on{opacity:1}
+.v h2{font-size:clamp(48px,min(6.3vw,11.5vh),120px)}.v .boton{margin-top:28px}
+.ini{bottom:max(9vh,48px);width:min(34vw,520px)}.ini h2{font-size:clamp(38px,min(3.9vw,7.4vh),76px);line-height:.96}
+.med{top:52%;transform:translateY(-50%);width:min(35vw,640px)}
+@media(max-width:899px){.v{right:var(--gx);width:auto}.v h2{font-size:clamp(40px,min(13.4vw,7.8vh),104px)}.ini h2{font-size:clamp(34px,min(10vw,6.6vh),80px)}.med{top:auto;transform:none;bottom:max(9vh,52px)}.v .boton{margin-top:20px}}
+</style>
+<nav aria-label="Principal"><a class="marca no" href="#inicio">Burguesía</a><a href="#carta">La carta</a><a href="#reservar">Reservar</a></nav>
+<section class="pista" id="inicio"><div class="stk"><canvas id="cv" aria-hidden="true"></canvas><h1>Burguesía</h1>
+<div class="v ini on"><h2>Hamburguesas para quien ya aprendió a darse gusto</h2><a class="boton" href="#reservar">Reservar mesa</a></div>
+<div class="v med"><h2>Porque el lujo también se come con las manos</h2></div>
+<div class="v med"><h2>Siente el poder en cada mordida</h2></div>
+<div class="v med"><h2>Porque te mereces una cena así</h2><a class="boton" href="#reservar">Reservar mesa</a></div>
+</div></section>
+
+<style>
+#carta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:100vh}
+#carta figure{margin:0;background:url(detalle.webp) 62% 50%/cover}
+.hoja{background:var(--blanco);color:#0b0b0b;padding:clamp(48px,7vw,112px) clamp(20px,6vw,104px)}
+.hoja h2{font-size:clamp(72px,9vw,152px);line-height:.84}.hoja>p{margin:18px 0 clamp(28px,4vw,52px);max-width:40ch}
+#plat li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0 20px;border-top:1px solid #0b0b0b}
+#plat h3{font-size:clamp(36px,3.5vw,56px)}#plat b{font:400 clamp(30px,2.7vw,42px)/1 var(--d);color:var(--vino);align-self:end}#plat p{grid-column:1/-1;max-width:46ch}
+#extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid;padding-top:12px;margin-bottom:28px}
+#extra li{display:flex;justify-content:space-between;gap:12px;padding:7px 0}#extra b{font-weight:600;color:var(--vino)}
+@media(max-width:899px){#carta{grid-template-columns:minmax(0,1fr)}#carta figure{height:70vw}}@media(max-width:520px){#extra{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="carta"><figure role="img" aria-label="Acercamiento a una hamburguesa con queso fundido"></figure><div class="hoja"><h2>La carta</h2><p>Corta a propósito. Todo lo que está aquí es lo que pediríamos nosotros.</p><ul id="plat"></ul><ul id="extra"></ul><p class="muestra">Platillos y precios de ejemplo, en pesos.</p></div></section>
+
+<style>
+#reservar{background:var(--vino);color:#fff;padding:clamp(64px,8vw,130px) var(--gx)}#reservar h2{font-size:clamp(68px,13.4vw,220px);line-height:.84}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(16px,3vw,48px);margin:clamp(28px,4vw,60px) 0 28px}
+form select{display:block;width:100%;min-height:56px;font:400 clamp(34px,3.7vw,60px)/1.1 var(--d);border-bottom:2px solid;padding:4px 0;text-transform:uppercase}
+#reservar .boton{background:#fff;color:#000}#reservar .boton:hover{background:var(--rosa)}#ok{min-height:1.6em;margin-top:14px;overflow-wrap:anywhere}
+.dir{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:clamp(36px,5vw,76px)}
+footer{padding:clamp(28px,4vw,56px) var(--gx) 28px;overflow:hidden}footer b{display:block;font:400 28.5vw/.94 var(--d);color:var(--vino);text-transform:uppercase;white-space:nowrap}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:28px}
+@media(max-width:700px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="reservar"><h2>Aparta<br>tu mesa</h2><form><label for="dia">Día<select id="dia"></select></label><label for="hora">Hora<select id="hora"></select></label><label for="gente">Personas<select id="gente"></select></label></form><button type="button" class="boton" id="copiar">Copiar solicitud</button><p id="ok" role="status">Cópiala y mándala por WhatsApp para confirmar.</p>
+<div class="dir"><p>Avenida del Teatro 18, Centro</p><p>Martes a domingo, de 18:00 a 00:00</p><p>WhatsApp <span class="num">555 010 0118</span></p><p class="muestra">Datos de ejemplo.</p></div></section>
+<footer><b id="gran" aria-hidden="true">Burguesía</b><div><a href="#carta">La carta</a><a href="#reservar">Reservar</a><a href="#inicio">Volver arriba</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- Carta ---------- */
+const CARTA=[['La Burguesa',219,'La que nos dio nombre. Res sellada, cheddar que no se queda quieto y pan brioche.'],['La Heredera',259,'Brie, higo y tocino. Dulce, salada y consentida desde la cuna.'],['El Magnate',289,'Doble de todo, con mantequilla de trufa. Para cerrar tratos o para olvidarlos.'],['La Bohemia',199,'Portobello a las brasas y queso de cabra. No extraña a nadie.']];
+const EXTRA=[['Papas con parmesano',95],['Aros de cebolla',89],['Tarta vasca',115],['Carajillo',129],['Gin de pepino',139],['Copa de tinto',119]];
+$('#plat').innerHTML=CARTA.map(([n,p,d])=>`<li><h3>${n}</h3><b>$${p}</b><p>${d}</p></li>`).join('');
+$('#extra').innerHTML=EXTRA.map(([n,p])=>`<li><span>${n}</span><b class="num">$${p}</b></li>`).join('');
+
+/* ---------- Reservación (cerrado los lunes) ---------- */
+const dias=[];for(let i=0,d=new Date();dias.length<6;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==1)dias.push(x.toLocaleDateString('es-MX',{weekday:'long',day:'numeric'}).replace(',',''))}
+const llena=(id,o,v)=>{$(id).innerHTML=o.map(x=>`<option>${x}</option>`).join('');$(id).value=v};
+llena('#dia',dias,dias[0]);llena('#hora',['18:30','19:30','20:30','21:30','22:30'],'20:30');llena('#gente',['Una','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho'],'Dos');
+$('#copiar').onclick=async()=>{const t=`Hola, quiero reservar en Burguesía. Día: ${$('#dia').value}. Hora: ${$('#hora').value}. Personas: ${$('#gente').value.toLowerCase()}.`;try{await navigator.clipboard.writeText(t);$('#ok').textContent='Solicitud copiada. Pégala en WhatsApp al 555 010 0118.'}catch{$('#ok').textContent=t}};
+
+/* ---------- Decodificador: corre en un hilo aparte para que descomprimir cuadros nunca frene el scroll ---------- */
+// Recibe los paquetes, guarda los cuadros comprimidos y devuelve bitmaps listos para dibujar, primero los más urgentes.
+function decodificador(puerto){
+ const cuadro={},recorte={},hecho={},chico={};let cola=[],activos=0;
+ const abre=(b,o)=>o?createImageBitmap(b,o).catch(()=>createImageBitmap(b)):createImageBitmap(b);
+ const blob=t=>new Blob([Uint8Array.from(atob(t),c=>c.charCodeAt(0))],{type:'image/webp'});
+ async function trabaja(){
+  while(activos<3){const t=cola.shift();if(!t)return;const[i,mini]=t;
+   if(!cuadro[i]||(mini?chico[i]:hecho[i]))continue;(mini?chico:hecho)[i]=1;activos++;
+   (async()=>{try{const b=await abre(cuadro[i],mini&&{resizeWidth:672,resizeQuality:'medium'});let r=null;
+     if(!mini&&recorte[i]&&typeof OffscreenCanvas!=='undefined'){const m=await abre(recorte[i]),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d');x.drawImage(m,0,0,b.width,b.height);x.globalCompositeOperation='source-in';x.drawImage(b,0,0);m.close();r=c.transferToImageBitmap()}
+     puerto.postMessage({i,mini,b,r},r?[b,r]:[b])}catch{delete(mini?chico:hecho)[i]}activos--;trabaja()})()}
+ }
+ puerto.onmessage=({data:d})=>{
+  if(d.paquete){const l=JSON.parse(new TextDecoder().decode(d.paquete)),q=d.recortes?recorte:cuadro;for(const[i,t]of l){q[i]=blob(t);if(d.recortes)delete hecho[i]}
+   if(d.mini)cola.push(...l.map(([i])=>[i,true]));puerto.postMessage({listo:d.id})}
+  if(d.suelta)for(const i of d.suelta)delete hecho[i];
+  if(d.pide)cola=[...d.pide.map(i=>[i,false]),...cola.filter(t=>t[1])];
+  trabaja()};
+}
+let hilo;
+try{hilo=new Worker(URL.createObjectURL(new Blob([`(${decodificador})(self)`],{type:'text/javascript'})))}
+catch{const p={postMessage:d=>setTimeout(()=>hilo.onmessage({data:d}))};hilo={postMessage:d=>setTimeout(()=>p.onmessage({data:d}))};decodificador(p)}
+
+/* ---------- Escena: el scroll mueve los cuadros ---------- */
+const N=224,VINO='#7d1424',cv=$('#cv'),cx=cv.getContext('2d',{alpha:false});
+const pista=$('.pista'),stk=$('.stk'),vs=$$('.v'),nav=$('nav'),marca=$('.marca');
+const TRAMOS=[[-1,.14],[.21,.42],[.49,.7],[.8,2]];      // en qué parte del scroll vive cada frase
+const NOMBRE=[.15,.23];                                // cuándo se desvanece el nombre gigante
+const INERCIA=.13;                                     // segundos que tarda en alcanzar al scroll: más alto = más suave
+const FIJOS=[0,48,80,122,180,223];                     // con movimiento reducido solo se muestran estos
+const lleno=new Map(),mini=new Map();let W=0,H=0,L=1,cur=0,vel=0,antes=0,pedido=-1,frase=-1,dirty=true,cam,nombre,velos;
+const VENTANA=innerWidth<900?12:20;
+hilo.onmessage=({data:d})=>{if(d.listo){espera[d.listo]?.();return}(d.mini?mini:lleno).get(d.i)?.b.close?.();(d.mini?mini:lleno).set(d.i,d);if(!d.mini)limpia();dirty=true};
+function limpia(){const s=[];for(const[i,d]of lleno)if(Math.abs(i-pedido)>VENTANA+6&&Math.abs(i-cur)>VENTANA+6){d.b.close();d.r?.close();lleno.delete(i);s.push(i)}if(s.length)hilo.postMessage({suelta:s})}
+// Pide primero el camino entre lo que se ve y el destino, y luego los vecinos
+function pide(meta){const m=Math.round(meta);if(m===pedido)return;const dir=m>=pedido?1:-1;pedido=m;const l=new Set([m]);
+ const c=Math.round(cur),paso=Math.max(1,Math.ceil(Math.abs(m-c)/VENTANA));for(let i=c;dir>0?i<=m:i>=m;i+=dir*paso)l.add(i);
+ for(let k=1;k<=VENTANA;k++){l.add(m+dir*k);if(k<=VENTANA/2)l.add(m-dir*k)}
+ limpia();hilo.postMessage({pide:[...l].filter(i=>i>=0&&i<N&&!lleno.has(i))})}
+const toma=i=>lleno.get(i)||mini.get(i);
+function vecinos(p){let a=Math.floor(p),b=Math.ceil(p);while(a>=0&&!toma(a))a--;while(b<N&&!toma(b))b++;
+ if(a<0&&b>=N)return null;if(a<0)return[b,b,0];if(b>=N||a===b)return[a,a,0];const t=(p-a)/(b-a);return b-a>3?(t<.5?[a,a,0]:[b,b,0]):[a,b,t]}
+const velo=(a,b,d,e)=>{const g=cx.createLinearGradient(a,b,d,e);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');return g};
+function mide(){
+ W=stk.clientWidth;H=stk.clientHeight;L=pista.offsetHeight;if(!W)return;const D=Math.min(devicePixelRatio||1,1.5),ancho=W>=900;
+ cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);cx.imageSmoothingQuality='medium';
+ const s=ancho?Math.min(.74*W/820,.93*H/640):Math.min(1.16*W/820,.56*H/640),cxx=ancho?W*1.09-418*s:W*.63,y=ancho?H*.03:H*.63-660*s,w=1344*s,h=768*s,x=cxx-672*s;cam={x,y,w,h};
+ velos=[[velo(x-1,0,x+w*.2,0),x-2,y-2,w*.2+2,h+4]];
+ if(x+w<W+w*.1)velos.push([velo(x+w+1,0,x+w*.86,0),x+w*.86,y-2,w*.14+3,h+4]);
+ if(y+h<H+h*.1)velos.push([velo(0,y+h+1,0,y+h*.84),x-2,y+h*.84,w+4,h*.16+3]);
+ // El nombre se dibuja una sola vez en su propia capa
+ nombre=document.createElement('canvas');nombre.width=cv.width;nombre.height=cv.height;const n=nombre.getContext('2d');n.setTransform(D,0,0,D,0,0);n.fillStyle=VINO;n.font='400 100px "League Gothic",Impact,"Arial Narrow",sans-serif';
+ const u=n.measureText('BURGUESÍA').width/100,fs=Math.min(W*.9/u,ancho?H*.62:1e4);n.font=n.font.replace('100px',fs+'px');n.translate(W*.05,(ancho?64:H*.1)+fs*.88);n.scale(Math.min(W*.9/(u*fs),1.35),1);n.fillText('BURGUESÍA',0,0);
+ const g=$('#gran');g.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(g);g.style.fontSize=100*g.clientWidth/r.getBoundingClientRect().width+'px';dirty=true;
+}
+const aQ=c=>.03+c/(N-1)*.77;
+function dibuja(){
+ const v=vecinos(cur);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,W,H);if(!v)return;
+ const{x,y,w,h}=cam,[a,b,t]=v,A=toma(a),B=toma(b),q=aQ(cur),fin=clamp((cur/(N-1)-.86)/.08),alto=h*mix(.14,.03,fin);
+ // Entre dos cuadros se mezclan los dos: así hay movimiento aunque el scroll avance menos de un cuadro
+ cx.drawImage(A.b,x,y,w,h);if(t){cx.globalAlpha=t;cx.drawImage(B.b,x,y,w,h);cx.globalAlpha=1}
+ for(const[g,...r]of velos){cx.fillStyle=g;cx.fillRect(...r)}
+ const arriba=()=>{cx.fillStyle=velo(0,y-1,0,y+alto);cx.fillRect(x-2,y-2,w+4,alto+2)};arriba();
+ const n=1-clamp((q-NOMBRE[0])/(NOMBRE[1]-NOMBRE[0]));
+ if(n>0){cx.globalAlpha=n;cx.globalCompositeOperation='lighten';cx.drawImage(nombre,0,0,W,H);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+  if(A.r){cx.save();cx.beginPath();cx.rect(0,Math.max(0,y+alto*.6),W,H);cx.clip();cx.drawImage(A.r,x,y,w,h);if(t&&B.r){cx.globalAlpha=t;cx.drawImage(B.r,x,y,w,h)}cx.restore()}}
+}
+function textos(q){const T=TRAMOS.findIndex(([a,b])=>q>=a&&q<=b);if(T!==frase){frase=T;vs.forEach((e,i)=>{e.classList.toggle('on',i===T);e.inert=i!==T})}}
+let solida=null,oculta=null;
+function bucle(ahora){requestAnimationFrame(bucle);const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora;if(!W)return;const y=scrollY,s=y>L-70;
+ if(s!==solida)nav.classList.toggle('solida',solida=s);
+ const q=clamp(y/(L-H)),p=clamp((q-.03)/.77);let meta=Math.round(p*(N-1));if(calm.matches)meta=FIJOS[Math.round(p*5)];
+ pide(meta);
+ if(calm.matches){if(cur!==meta){cur=meta;dirty=true}}
+ else if(cur!==meta||vel){ // resorte críticamente amortiguado: arranca y frena sin tirones, igual a 60 que a 120 Hz
+  const o=2/INERCIA,e=Math.exp(-o*dt),d=cur-meta,k=(vel+o*d)*dt;vel=(vel-o*k)*e;cur=meta+(d+k)*e;if(Math.abs(cur-meta)<.02&&Math.abs(vel)<.3){cur=meta;vel=0}dirty=true}
+ textos(cur<=0?Math.min(q,.03):cur>=N-1?q:aQ(cur));
+ const m=s||aQ(cur)>=NOMBRE[1];if(m!==oculta){oculta=m;marca.classList.toggle('no',!m)}
+ if(dirty&&y<L){dirty=false;dibuja()}}
+const ro=new ResizeObserver(mide);ro.observe(stk);
+document.fonts.load('400 100px "League Gothic"','BURGUESÍA').then(mide).catch(()=>{});
+
+/* ---------- Carga: primero 1 de cada 8 cuadros, para poder deslizar pronto ---------- */
+const espera={};let ids=0;
+const fija=(i,src)=>{const m=new Image();m.onload=()=>{if(!toma(i))mini.set(i,{i,b:m});dirty=true};m.src=src};
+async function paquete(n,op={}){const r=await fetch(n+'.json');if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer(),id=++ids;await new Promise(ok=>{espera[id]=ok;hilo.postMessage({paquete:b,id,...op},[b])});pedido=-1}
+fija(0,'base.webp');requestAnimationFrame(bucle);
+(async()=>{try{await paquete('serie-0',{mini:true});await paquete('recortes',{recortes:true});lleno.forEach(d=>d.r||(d.i<80&&lleno.delete(d.i)));pedido=-1;await paquete('serie-1',{mini:true});await paquete('serie-2');await paquete('serie-3')}catch{fija(N-1,'final.webp')}})();
+}
+</script></body></html>

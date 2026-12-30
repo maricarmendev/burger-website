@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Burguesía</title>
+<meta name="claude:search" content="Sitio web del restaurante de hamburguesas Burguesía. Una hamburguesa enorme se arma con el scroll sobre fondo negro, delante del nombre en letras gigantes color vino, mientras cada gesto de scroll lleva a la siguiente de siete frases de venta; después gira y cruza hasta quedar junto a la carta. Incluye carta con precios y formulario para solicitar mesa. Landing page elegante, burger restaurant website, scrollytelling.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=League+Gothic&display=swap">
+<style>
+/* Paleta: negro, vino, rosa pálido y blanco cálido. Un solo tema, siempre oscuro. */
+:root{color-scheme:dark;--vino:#7d1424;--vino2:#9c1c2f;--rosa:#f3c9c4;--blanco:#f7f5f1;--gx:max(5vw,20px);--d:"League Gothic",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}html{background:#000;scroll-padding-top:64px}
+body{margin:0;background:#000;color:var(--blanco);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 1em/.92 var(--d);text-transform:uppercase;margin:0;text-wrap:balance}p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+button,select{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer}select option{background:#111;color:#fff}
+.boton{display:inline-flex;align-items:center;min-height:54px;padding:13px 28px 11px;background:var(--vino);color:#fff;font:400 27px/1 var(--d);text-transform:uppercase;text-decoration:none}.boton:hover{background:var(--vino2)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}.num{white-space:nowrap;font-variant-numeric:tabular-nums}.muestra{font-size:14px;opacity:.75}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:fixed;z-index:20;inset:0 0 auto;height:64px;display:flex;align-items:center;gap:clamp(18px,3vw,40px);padding:0 var(--gx);transition:background .3s}
+nav.solida{background:#000}nav a{text-decoration:none;font-weight:500;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .marca{margin-right:auto;font:400 32px/1 var(--d);text-transform:uppercase;transition:opacity .3s}nav .marca.no{opacity:0;pointer-events:none}
+.escena{position:relative}.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}.v{will-change:opacity}.stk h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stk::after{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(#000d,#0008 45%,transparent);pointer-events:none}
+.v{position:absolute;z-index:2;left:var(--gx);opacity:0;translate:0 14px;transition:opacity .18s,translate 0s .18s}.v.on{opacity:1;translate:0 0;transition:opacity .5s,translate .7s cubic-bezier(.2,.8,.2,1)}
+#guia{position:absolute;z-index:4;left:calc(var(--gx) - 36px);top:50%;transform:translateY(-50%);transition:opacity .3s}#guia.no{opacity:0;visibility:hidden}
+#guia button{display:block;width:24px;height:30px;padding:0}#guia button::before{content:"";display:block;width:2px;height:22px;margin:auto;background:#fff;opacity:.3;transition:opacity .3s,transform .3s}#guia [aria-current]::before{opacity:1;transform:scaleX(1.8)}
+.v h2{font-size:clamp(48px,min(6.3vw,11.5vh),120px)}.v .boton{margin-top:28px}
+.ini{bottom:max(9vh,48px);width:min(34vw,520px)}.ini h2{font-size:clamp(38px,min(3.9vw,7.4vh),76px);line-height:.96}
+.med{top:52%;transform:translateY(-50%);width:min(35vw,640px)}
+@media(max-width:899px){#guia{left:-2px}#guia button{height:24px}#guia button::before{height:17px}.v{right:var(--gx);width:auto}.v h2{font-size:clamp(40px,min(13.4vw,7.8vh),104px)}.ini h2{font-size:clamp(34px,min(10vw,6.6vh),80px)}.med{top:auto;transform:none;bottom:max(9vh,52px)}.v .boton{margin-top:20px}}
+</style>
+<nav aria-label="Principal"><a class="marca no" href="#inicio">Burguesía</a><a href="#carta">La carta</a><a href="#reservar">Reservar</a></nav>
+<div class="escena" id="inicio"><div class="stk"><canvas id="cv" aria-hidden="true"></canvas><h1>Burguesía</h1>
+<div class="v ini on"><h2>Hamburguesas para quien ya aprendió a darse gusto</h2><a class="boton" href="#reservar">Reservar mesa</a></div>
+<div class="v med"><h2>Porque el lujo también se come con las manos</h2></div>
+<div class="v med"><h2>Aquí la prisa se queda en la puerta</h2></div>
+<div class="v med"><h2>Siente el poder en cada mordida</h2></div>
+<div class="v med"><h2>Cede a la tentación</h2></div>
+<div class="v med"><h2>Compartir es opcional</h2></div>
+<div class="v med"><h2>Porque te mereces una cena así</h2><a class="boton" href="#reservar">Reservar mesa</a></div>
+<div id="guia" role="group" aria-label="Frases"></div>
+</div>
+
+<style>
+/* La hoja sube sobre la escena: la hamburguesa del inicio se queda fija a su lado */
+#carta{position:relative;z-index:3;margin:435vh 0 0 46%;margin-top:435svh;min-height:100vh;scroll-margin-top:-64px;background:var(--blanco);color:#0b0b0b;padding:clamp(100px,8vw,136px) clamp(20px,6vw,104px) clamp(56px,7vw,112px)}
+#carta h2{font-size:clamp(72px,9vw,152px);line-height:.84}#carta>p{margin:18px 0 clamp(28px,4vw,52px);max-width:40ch}
+#plat li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0 20px;border-top:1px solid #0b0b0b}
+#plat h3{font-size:clamp(36px,3.5vw,56px)}#plat b{font:400 clamp(30px,2.7vw,42px)/1 var(--d);color:var(--vino);align-self:end}#plat p{grid-column:1/-1;max-width:46ch}
+#extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid;padding-top:12px;margin-bottom:28px}
+#extra li{display:flex;justify-content:space-between;gap:12px;padding:7px 0}#extra b{font-weight:600;color:var(--vino)}
+@media(max-width:899px){#carta{margin-left:0;scroll-margin-top:calc(46svh - 64px);padding-top:clamp(40px,8vw,64px)}}@media(max-width:520px){#extra{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="carta"><h2>La carta</h2><p>Corta a propósito. Todo lo que está aquí es lo que pediríamos nosotros.</p><ul id="plat"></ul><ul id="extra"></ul><p class="muestra">Platillos y precios de ejemplo, en pesos.</p></section></div>
+
+<style>
+#reservar{background:var(--vino);color:#fff;padding:clamp(64px,8vw,130px) var(--gx)}#reservar h2{font-size:clamp(68px,13.4vw,220px);line-height:.84}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(16px,3vw,48px);margin:clamp(28px,4vw,60px) 0 28px}
+form select{display:block;width:100%;min-height:56px;font:400 clamp(34px,3.7vw,60px)/1.1 var(--d);border-bottom:2px solid;padding:4px 0;text-transform:uppercase}
+#reservar .boton{background:#fff;color:#000}#reservar .boton:hover{background:var(--rosa)}#ok{min-height:1.6em;margin-top:14px;overflow-wrap:anywhere}
+.dir{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:clamp(36px,5vw,76px)}
+footer{padding:clamp(28px,4vw,56px) var(--gx) 28px;overflow:hidden}footer b{display:block;font:400 28.5vw/.94 var(--d);color:var(--vino);text-transform:uppercase;white-space:nowrap}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:28px}
+@media(max-width:700px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="reservar"><h2>Aparta<br>tu mesa</h2><form><label for="dia">Día<select id="dia"></select></label><label for="hora">Hora<select id="hora"></select></label><label for="gente">Personas<select id="gente"></select></label></form><button type="button" class="boton" id="copiar">Copiar solicitud</button><p id="ok" role="status">Cópiala y mándala por WhatsApp para confirmar.</p>
+<div class="dir"><p>Avenida del Teatro 18, Centro</p><p>Martes a domingo, de 18:00 a 00:00</p><p>WhatsApp <span class="num">555 010 0118</span></p><p class="muestra">Datos de ejemplo.</p></div></section>
+<footer><b id="gran" aria-hidden="true">Burguesía</b><div><a href="#carta">La carta</a><a href="#reservar">Reservar</a><a href="#inicio">Volver arriba</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- Carta ---------- */
+const CARTA=[['La Burguesa',219,'La que nos dio nombre. Res sellada, cheddar que no se queda quieto y pan brioche.'],['La Heredera',259,'Brie, higo y tocino. Dulce, salada y consentida desde la cuna.'],['El Magnate',289,'Doble de todo, con mantequilla de trufa. Para cerrar tratos o para olvidarlos.'],['La Bohemia',199,'Portobello a las brasas y queso de cabra. No extraña a nadie.']];
+const EXTRA=[['Papas con parmesano',95],['Aros de cebolla',89],['Tarta vasca',115],['Carajillo',129],['Gin de pepino',139],['Copa de tinto',119]];
+$('#plat').innerHTML=CARTA.map(([n,p,d])=>`<li><h3>${n}</h3><b>$${p}</b><p>${d}</p></li>`).join('');
+$('#extra').innerHTML=EXTRA.map(([n,p])=>`<li><span>${n}</span><b class="num">$${p}</b></li>`).join('');
+
+/* ---------- Reservación (cerrado los lunes) ---------- */
+const dias=[];for(let i=0,d=new Date();dias.length<6;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==1)dias.push(x.toLocaleDateString('es-MX',{weekday:'long',day:'numeric'}).replace(',',''))}
+const llena=(id,o,v)=>{$(id).innerHTML=o.map(x=>`<option>${x}</option>`).join('');$(id).value=v};
+llena('#dia',dias,dias[0]);llena('#hora',['18:30','19:30','20:30','21:30','22:30'],'20:30');llena('#gente',['Una','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho'],'Dos');
+$('#copiar').onclick=async()=>{const t=`Hola, quiero reservar en Burguesía. Día: ${$('#dia').value}. Hora: ${$('#hora').value}. Personas: ${$('#gente').value.toLowerCase()}.`;try{await navigator.clipboard.writeText(t);$('#ok').textContent='Solicitud copiada. Pégala en WhatsApp al 555 010 0118.'}catch{$('#ok').textContent=t}};
+
+/* ---------- Decodificador: corre en un hilo aparte para que descomprimir cuadros nunca frene el scroll ---------- */
+// Recibe los paquetes, guarda los cuadros comprimidos y devuelve bitmaps listos para dibujar, primero los más urgentes.
+function decodificador(puerto){
+ const cuadro={},recorte={},hecho={},chico={};let cola=[],activos=0,ancho=0;
+ const abre=(b,o)=>o?createImageBitmap(b,o).catch(()=>createImageBitmap(b)):createImageBitmap(b);
+ const blob=t=>new Blob([Uint8Array.from(atob(t),c=>c.charCodeAt(0))],{type:'image/webp'});
+ async function trabaja(){
+  while(activos<3){const t=cola.shift();if(!t)return;const[i,mini]=t;
+   if(!cuadro[i]||(mini?chico[i]:hecho[i]))continue;(mini?chico:hecho)[i]=1;activos++;
+   (async()=>{try{const b=await abre(cuadro[i],mini?{resizeWidth:672,resizeQuality:'medium'}:ancho?{resizeWidth:ancho,resizeQuality:'high'}:null);let r=null;
+     if(!mini&&recorte[i]&&typeof OffscreenCanvas!=='undefined'){const m=await abre(recorte[i]),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d');x.drawImage(m,0,0,b.width,b.height);x.globalCompositeOperation='source-in';x.drawImage(b,0,0);m.close();r=c.transferToImageBitmap()}
+     puerto.postMessage({i,mini,b,r},r?[b,r]:[b])}catch{delete(mini?chico:hecho)[i]}activos--;trabaja()})()}
+ }
+ puerto.onmessage=({data:d})=>{
+  if(d.ancho!==undefined)ancho=d.ancho;
+  if(d.paquete){const l=JSON.parse(new TextDecoder().decode(d.paquete)),q=d.recortes?recorte:cuadro;for(const[i,t]of l){q[i]=blob(t);if(d.recortes)delete hecho[i]}
+   if(d.mini)cola.push(...l.map(([i])=>[i,true]));puerto.postMessage({listo:d.id})}
+  if(d.suelta)for(const i of d.suelta)delete hecho[i];
+  if(d.pide)cola=[...d.pide.map(i=>[i,false]),...cola.filter(t=>t[1])];
+  trabaja()};
+}
+let hilo;
+try{hilo=new Worker(URL.createObjectURL(new Blob([`(${decodificador})(self)`],{type:'text/javascript'})))}
+catch{const p={postMessage:d=>setTimeout(()=>hilo.onmessage({data:d}))};hilo={postMessage:d=>setTimeout(()=>p.onmessage({data:d}))};decodificador(p)}
+
+/* ---------- Giro: trata la hamburguesa como un sólido de revolución y hace rodar su textura sobre el eje vertical ---------- */
+function creaGiro(foto,silueta,perfil){
+ const c=document.createElement('canvas');c.width=896;c.height=512;const g=c.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!g)return null;
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o};
+ const pr=g.createProgram();
+ g.attachShader(pr,sh(g.VERTEX_SHADER,`#version 300 es
+ out vec2 p;void main(){vec2 v=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);p=vec2(v.x*.5+.5,.5-v.y*.5);gl_Position=vec4(v,0,1);}`));
+ g.attachShader(pr,sh(g.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;precision highp sampler2D;in vec2 p;out vec4 o;uniform sampler2D foto,sil,perf;uniform float ang,vel;
+ const vec2 T=vec2(1344.,768.);const float PI=3.14159265;
+ vec4 per(float y){float k=clamp(y/4.,0.,190.99),i=floor(k);return mix(texelFetch(perf,ivec2(int(i),0),0),texelFetch(perf,ivec2(int(i)+1,0),0),k-i);}
+ float hoja(float y){return smoothstep(425.,455.,y)*(1.-smoothstep(520.,560.,y));}
+ float luz(vec2 q){return dot(textureLod(foto,q/T,5.5).rgb,vec3(.4,.45,.15))+.035;}
+ void main(){vec2 q=p*T;vec4 a=per(q.y);float d=min(ang,2.*PI-ang),fuera=smoothstep(0.,.45,d);
+  float lado=ang+(q.x>a.x?1.57:-1.57),R=a.y*(1.+fuera*hoja(q.y)*(.022*sin(lado*7.+q.y*.05)+.018*sin(lado*13.+1.3)-.02));
+  float orilla=clamp((R-abs(q.x-a.x))/2.2+.5,0.,1.)*step(4.,R);
+  float alfa=mix(texture(sil,p).r,orilla,smoothstep(0.,.2,d));
+  float t=asin(clamp((q.x-a.z)/max(a.w,1.),-1.,1.)),L=luz(q);vec3 s=vec3(0);
+  for(int i=0;i<5;i++){float f=t-ang-vel*(float(i)/4.-.5);
+   f=mod(f+PI*.5,2.*PI);f=f<PI?f-PI*.5:PI*1.5-f;                 // la mitad de atrás es el espejo de la de enfrente
+   float e=f*mix(1.,.7,fuera);vec2 z;z.y=q.y+a.y*.085*(cos(e)-cos(t))*fuera;z.y=clamp(z.y,58.,676.);vec4 b=per(z.y);
+   z.x=b.z+b.w*sin(e);z=mix(q,z,smoothstep(0.,.03,d));
+   s+=texture(foto,z/T).rgb*mix(1.,clamp(L/luz(z),.55,1.55),fuera);}
+  o=vec4(s/5.*alfa,alfa);}`));
+ g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pr));g.useProgram(pr);g.bindVertexArray(g.createVertexArray());
+ const tex=(n,f)=>{g.activeTexture(g.TEXTURE0+n);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const k of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);f()};
+ tex(0,()=>{g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,foto);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)});
+ tex(1,()=>{g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,silueta);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR)});
+ tex(2,()=>{const d=new Float32Array(192*4);perfil.forEach((l,k)=>l.forEach((v,i)=>d[i*4+k]=v));g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,192,1,0,g.RGBA,g.FLOAT,d);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST)});
+ ['foto','sil','perf'].forEach((n,i)=>g.uniform1i(g.getUniformLocation(pr,n),i));const A=g.getUniformLocation(pr,'ang'),V=g.getUniformLocation(pr,'vel');
+ return(ang,vel)=>{g.uniform1f(A,ang);g.uniform1f(V,vel);g.drawArrays(g.TRIANGLES,0,3);return c};
+}
+const PERFIL=[[671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,672.6,676.3,679.9,683.0,685.6,687.6,689.1,690.0,690.6,690.9,691.0,691.0,690.9,690.8,690.8,690.7,690.7,690.7,690.6,690.4,690.2,689.8,689.4,689.0,688.6,688.2,688.0,687.9,688.0,688.1,688.3,688.4,688.6,688.7,688.7,688.7,688.6,688.4,688.2,688.0,687.8,687.7,687.7,687.8,688.1,688.7,689.6,690.8,692.3,693.9,695.7,697.4,698.9,700.2,701.2,701.9,702.4,702.7,702.8,702.9,703.0,703.0,703.0,703.0,703.0,703.0,703.0,703.0,703.0,703.1,703.1,703.2,703.3,703.4,703.5,703.6,703.6,703.3,702.8,701.8,700.4,698.4,696.0,693.3,690.5,687.7,685.0,682.7,680.7,679.1,677.9,676.9,676.2,675.7,675.3,675.0,674.6,674.1,673.6,673.0,672.4,671.9,671.7,671.6,672.0,672.6,673.7,675.1,676.7,678.4,680.2,682.1,684.1,686.3,688.6,690.9,693.1,695.0,696.4,697.1,697.1,696.3,695.0,693.2,691.1,688.9,687.1,685.9,685.2,684.7,684.0,683.4,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,40.0,95.5,119.0,143.8,162.2,175.0,188.6,201.1,212.1,222.0,230.7,238.3,245.1,251.4,257.3,262.6,267.6,272.9,278.5,283.9,288.5,291.9,294.9,298.2,301.8,305.3,308.1,310.1,311.7,313.3,315.2,317.5,319.9,322.3,324.1,325.3,326.1,326.7,327.4,327.9,328.3,328.5,328.6,328.8,329.2,329.5,330.0,330.7,331.4,331.2,329.7,328.0,327.1,326.9,326.9,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.0,327.1,327.3,327.6,328.2,328.6,328.9,329.0,329.4,330.8,334.4,340.0,345.4,349.2,351.5,353.4,355.4,358.2,362.1,366.9,371.5,375.0,377.8,380.2,382.2,383.6,384.4,385.3,386.8,389.2,392.0,393.9,394.2,393.5,392.5,392.1,392.9,395.0,397.3,398.7,398.4,396.5,392.0,384.1,374.2,366.0,361.8,360.0,358.8,357.2,354.9,352.1,347.9,341.9,335.0,328.1,322.4,318.9,318.8,320.6,321.8,322.0,321.9,321.2,319.7,317.0,312.8,306.9,298.8,288.3,274.9,257.8,236.0,207.8,169.4,106.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,671.6,672.6,676.3,679.9,683.0,685.6,687.6,689.1,690.0,690.6,690.9,691.0,691.0,690.9,690.8,690.8,690.7,690.7,690.7,690.6,690.4,690.2,689.8,689.4,689.0,688.6,688.2,688.0,687.9,688.0,688.1,688.3,688.5,688.6,688.6,688.6,688.6,688.5,688.6,688.6,688.8,689.1,689.4,689.8,690.3,690.8,691.4,692.1,692.9,693.7,694.6,695.5,696.3,697.2,698.0,698.8,699.5,700.1,700.7,701.2,701.6,701.9,702.2,702.4,702.6,702.7,702.8,702.9,702.9,702.9,702.8,702.7,702.5,702.3,702.0,701.5,701.0,700.3,699.5,698.5,697.4,696.2,694.8,693.3,691.8,690.2,688.6,687.0,685.5,684.0,682.5,681.2,680.0,678.9,677.9,677.1,676.4,675.8,675.3,675.0,674.7,674.7,674.7,675.0,675.3,675.8,676.5,677.3,678.3,679.4,680.5,681.7,683.0,684.3,685.5,686.7,687.8,688.7,689.5,690.1,690.5,690.7,690.7,690.5,690.2,689.7,689.2,688.5,687.9,687.2,686.6,686.0,685.4,685.0,684.5,684.2,683.9,683.7,683.5,683.3,683.2,683.2,683.1,683.1,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0,683.0],[15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,40.0,95.5,119.0,143.8,162.2,175.0,188.6,201.1,212.1,222.0,230.7,238.3,245.1,251.4,257.3,262.6,267.6,272.9,278.5,283.9,288.5,291.9,294.9,298.2,301.8,305.3,308.1,310.1,311.8,313.7,316.1,318.8,321.5,323.9,325.7,327.0,328.1,329.1,330.0,330.8,331.3,331.7,331.9,332.1,332.5,332.8,333.3,334.0,334.8,334.5,333.0,331.3,330.8,330.6,330.4,330.3,330.3,330.3,330.3,330.3,330.3,330.3,330.3,330.3,330.3,330.3,330.3,330.3,330.3,331.2,332.3,333.7,335.3,337.2,339.2,341.5,344.0,346.7,349.5,352.4,355.3,358.3,361.3,364.2,367.1,369.8,372.5,375.0,377.4,379.6,381.7,383.6,385.3,386.9,388.4,389.7,390.9,391.9,392.9,393.7,394.5,395.2,395.9,397.8,398.2,397.4,397.5,397.8,398.0,399.0,401.3,402.7,402.4,400.4,396.5,395.6,394.4,392.9,391.1,388.9,386.4,383.5,380.4,377.0,373.5,369.8,366.0,362.2,358.4,354.6,350.9,347.3,343.8,340.4,337.2,334.2,331.4,328.7,326.3,323.9,321.7,319.5,317.4,315.3,313.3,311.2,309.2,307.3,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0,306.0]];
+
+/* ---------- Escena: el scroll mueve los cuadros ---------- */
+const N=224,VINO='#7d1424',cv=$('#cv'),cx=cv.getContext('2d',{alpha:false});
+const escena=$('.escena'),hoja=$('#carta'),stk=$('.stk'),vs=$$('.v'),nav=$('nav'),marca=$('.marca');
+const FRASES=7;                                        // una por ingrediente; la parada siguiente es la carta
+const REPOSO=[0,35,80,110,126,180,223];                // cuadro donde cada ingrediente ya se asentó
+const TIEMPO=[950,1050,1050,800,1200,1050,1650];       // ms entre una parada y la siguiente (la última es el giro)
+const INERCIA=.1;                                      // suavizado al arrastrar con el dedo o la barra, en segundos
+const TOPE=innerWidth<900?56:64;                       // cuadros a resolución completa en memoria
+const lleno=new Map(),mini=new Map();let W=0,H=0,L=1,PASO=1,topeHoja=1,finCarta=1,carta0,gira=null,px=0,vel=0,antes=0,frase=-1,dirty=true,cam,nombre,plan='',zona=[0,0],viaje=null,dedo=null,tactil=0;
+hilo.onmessage=({data:d})=>{if(d.listo){espera[d.listo]?.();return}const m=d.mini?mini:lleno;m.get(d.i)?.b.close?.();m.set(d.i,d);if(!d.mini)limpia();dirty=true};
+function limpia(){const s=[],c=cuadroEn(px);for(const[i,d]of lleno)if((i<zona[0]-4||i>zona[1]+4)&&Math.abs(i-c)>4){d.b.close();d.r?.close();lleno.delete(i);s.push(i)}if(s.length)hilo.postMessage({suelta:s})}
+// En reposo deja listo el tramo siguiente completo; en movimiento, el camino hasta el destino
+function pide(c,m){c=Math.round(c);m=Math.round(m);const clave=c===m?'r'+c:'v'+m+'/'+(c>>3);if(clave===plan)return;plan=clave;
+ const l=new Set(),sube=m>=c,paso=Math.max(1,Math.ceil(Math.abs(m-c)/TOPE));for(let k=c;sube?k<=m:k>=m;k+=sube?paso:-paso)l.add(k);l.add(m);
+ let i=FRASES-1;while(REPOSO[i]>m)i--;const sig=REPOSO[Math.min(FRASES-1,i+1)],ant=REPOSO[Math.max(0,REPOSO[i]===m?i-1:i)];
+ for(let k=m;k<=sig&&l.size<TOPE;k++)l.add(k);for(let k=m;k>=ant&&l.size<TOPE+20;k--)l.add(k);
+ const v=[...l];zona=[Math.min(...v),Math.max(...v)];limpia();hilo.postMessage({pide:v.filter(k=>!lleno.has(k))})}
+const toma=i=>lleno.get(i)||mini.get(i);
+function vecinos(p){let a=Math.floor(p),b=Math.ceil(p);while(a>=0&&!toma(a))a--;while(b<N&&!toma(b))b++;
+ if(a<0&&b>=N)return null;if(a<0)return[b,b,0];if(b>=N||a===b)return[a,a,0];const t=(p-a)/(b-a);return b-a>3?(t<.5?[a,a,0]:[b,b,0]):[a,b,t]}
+const velo=(a,b,d,e)=>{const g=cx.createLinearGradient(a,b,d,e);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');return g};
+function mide(){
+ W=stk.clientWidth;H=stk.clientHeight;topeHoja=hoja.offsetTop;L=escena.offsetHeight;if(!W)return;const D=Math.min(devicePixelRatio||1,1.5),ancho=W>=900;
+ cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);cx.imageSmoothingQuality='medium';
+ const s=ancho?Math.min(.74*W/820,.93*H/640):Math.min(1.16*W/820,.56*H/640),cxx=ancho?W*1.09-418*s:W*.63,y=ancho?H*.03:H*.63-660*s,w=1344*s,h=768*s,x=cxx-672*s;cam={cx:cxx,y,s};
+ // Recorrido: frases, luego el giro, luego la hoja. Todo sale de dónde está la hoja en la página.
+ const entra=topeHoja-H;PASO=(entra-.75*H)/(FRASES-1);finCarta=topeHoja-(ancho?0:.46*H);
+ const s2=ancho?Math.min(.6*W/820,.86*H/640):Math.min(1.02*W/820,(.46*H-76)/640);
+ carta0=ancho?{cx:W*.452-418*s2,y:H*.53-360*s2,s:s2}:{cx:W*.45,y:.46*H-6-662*s2,s:s2};
+ // El nombre se dibuja una sola vez en su propia capa
+ nombre=document.createElement('canvas');nombre.width=cv.width;nombre.height=cv.height;const n=nombre.getContext('2d');n.setTransform(D,0,0,D,0,0);n.fillStyle=VINO;n.font='400 100px "League Gothic",Impact,"Arial Narrow",sans-serif';
+ const u=n.measureText('BURGUESÍA').width/100,fs=Math.min(W*.9/u,ancho?H*.62:1e4);n.font=n.font.replace('100px',fs+'px');n.translate(W*.05,(ancho?64:H*.1)+fs*.88);n.scale(Math.min(W*.9/(u*fs),1.35),1);n.fillText('BURGUESÍA',0,0);
+ const g=$('#gran');g.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(g);g.style.fontSize=100*g.clientWidth/r.getBoundingClientRect().width+'px';dirty=true;
+}
+// De posición de scroll a escena: qué cuadro toca y qué tan cerca está la cámara
+const parada=i=>i>=FRASES?finCarta:i*PASO;
+const enParadas=p=>p<=parada(FRASES-1)?p/PASO:FRASES-1+(p-parada(FRASES-1))/(finCarta-parada(FRASES-1));
+const cuadroEn=p=>{const q=clamp(p/PASO,0,FRASES-1),i=Math.min(FRASES-2,Math.floor(q));return mix(REPOSO[i],REPOSO[i+1],q-i)};
+const suave=t=>t*t*(3-2*t);
+const camara=p=>{const z=.3*suave(clamp(1-Math.abs(p/PASO-4))),s=cam.s*(1+z);return W>=900?{s,cx:cam.cx+320*cam.s*z,y:cam.y+400*cam.s-(400+100*z)*s}:{s,cx:cam.cx,y:cam.y+660*cam.s-660*s}};
+function velar({x,y,w,h},alto){ // funde las orillas del cuadro con el negro
+ const f=(g,...r)=>{cx.fillStyle=g;cx.fillRect(...r)};
+ if(x>-w*.18)f(velo(x-1,0,x+w*.2,0),x-2,y-2,w*.2+2,h+4);
+ if(x+w<W+w*.1)f(velo(x+w+1,0,x+w*.86,0),x+w*.86,y-2,w*.14+3,h+4);
+ if(y+h<H+h*.1)f(velo(0,y+h+1,0,y+h*.84),x-2,y+h*.84,w+4,h*.16+3);
+ f(velo(0,y-1,0,y+alto),x-2,y-2,w+4,alto+2)}
+const caja=c=>({x:c.cx-672*c.s,y:c.y,w:1344*c.s,h:768*c.s});
+function dibuja(){
+ cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,W,H);const u=clamp((px-parada(FRASES-1))/H);
+ if(u>0)return dibujaGiro(u);
+ const v=vecinos(cuadroEn(px));if(!v)return;
+ const q=px/PASO,b0=caja(camara(px)),{x,y,w,h}=b0,[a,b,t]=v,A=toma(a),B=toma(b),alto=h*mix(.15,.03,clamp((q-5.55)/.4));
+ // Entre dos cuadros se mezclan los dos: así hay movimiento aunque el scroll avance menos de un cuadro
+ cx.drawImage(A.b,x,y,w,h);if(t){cx.globalAlpha=t;cx.drawImage(B.b,x,y,w,h);cx.globalAlpha=1}
+ velar(b0,alto);
+ const n=1-clamp((q-.5)/.4);
+ if(n>0){cx.globalAlpha=n;cx.globalCompositeOperation='lighten';cx.drawImage(nombre,0,0,W,H);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+  if(A.r){cx.save();cx.beginPath();cx.rect(0,Math.max(0,y+alto*.6),W,H);cx.clip();cx.drawImage(A.r,x,y,w,h);if(t&&B.r){cx.globalAlpha=t;cx.drawImage(B.r,x,y,w,h)}cx.restore()}}
+}
+// Da una vuelta completa mientras cruza de su lugar en el inicio a su lugar en la carta
+function dibujaGiro(u){
+ const e=suave(u),arco=Math.sin(Math.PI*u),c={cx:mix(cam.cx,carta0.cx,e),s:mix(cam.s,carta0.s,e)*(1-.1*arco)};
+ c.y=mix(cam.y+360*cam.s,carta0.y+360*carta0.s,e)-H*.035*arco-360*c.s;
+ const k=caja(c),F=toma(N-1),piso=u<.5?1-clamp(u/.16):clamp((u-.8)/.2);
+ if(F&&(piso>0||!gira)){cx.globalAlpha=gira?piso:1;cx.drawImage(F.b,k.x,k.y,k.w,k.h);cx.globalAlpha=1;velar(k,k.h*.03)}
+ if(gira&&u<1){const g=gira(Math.PI*2*e%(Math.PI*2),clamp(vel/H*.022*Math.PI*2,-.35,.35));
+  cx.save();cx.translate(c.cx,c.y+360*c.s);cx.rotate(-.07*Math.sin(Math.PI*2*u)*arco);cx.drawImage(g,-672*c.s,-360*c.s,k.w,k.h);cx.restore()}
+}
+const guia=$('#guia');guia.innerHTML=vs.map((e,i)=>`<button type="button" aria-label="Frase ${i+1} de ${FRASES}"></button>`).join('');const marcas=[...guia.children];marcas.forEach((b,i)=>b.onclick=()=>{if(!viaje)px=scrollY;ve(i)});
+let solida=null,oculta=null,activa=-1,lentos=0;
+function textos(q){const c=Math.round(q),rango=!viaje?.2:c===viaje.i?.32:c===viaje.de?.1:0,T=c<FRASES&&Math.abs(q-c)<rango?c:-1;
+ if(T!==frase){frase=T;vs.forEach((e,i)=>{e.classList.toggle('on',i===T);e.inert=i!==T})}
+ const g=viaje?(viaje.i<FRASES?viaje.i:-1):q>FRASES-.7?-1:Math.min(FRASES-1,c);if(g!==activa){activa=g;guia.classList.toggle('no',g<0);marcas.forEach((b,i)=>i===g?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}}
+
+/* ---------- Escena guiada: un gesto = una frase ----------
+   Dentro del inicio el gesto arranca de inmediato un viaje a la siguiente parada, sin esperar a que termine el scroll.
+   Cada viaje es una curva de quinto grado que respeta la velocidad que ya se traía: encadenar, frenar o regresar no da tirones. */
+function ve(i){
+ i=clamp(i,0,FRASES);const b=parada(i),d=b-px;if(Math.abs(d)<1){viaje=null;return}
+ if(calm.matches){scrollTo({top:b,behavior:'instant'});return}
+ let T=0;const lo=Math.min(px,b),hi=Math.max(px,b);for(let k=0;k<FRASES;k++){const a=parada(k),c=parada(k+1),f=(Math.min(c,hi)-Math.max(a,lo))/(c-a);if(f>0)T+=TIEMPO[k]*Math.sqrt(f)*(T?.6:1)}
+ T=clamp(T,380,2600)/1000;const ritmo=d/T;let v=vel;
+ if(v*d>=0)v=ritmo*clamp(v/ritmo,.8,2.2);else v=Math.sign(v)*Math.min(Math.abs(v),2.2*Math.abs(ritmo)); // empujón inicial: responde en el primer cuadro
+ viaje={i,de:Math.round(enParadas(px)),a:px,b,v,T,t:0}}
+function avanza(dt){const j=viaje,T=j.T,t=j.t=Math.min(T,j.t+dt),k=t/T,V=j.v*T,S=j.b-j.a-V,A=10*S+4*V,B=-15*S-7*V,C=6*S+3*V;
+ px=j.a+V*k+k*k*k*(A+k*(B+k*C));vel=(V+k*k*(3*A+k*(4*B+k*5*C)))/T;
+ if(t>=T){px=j.b;vel=0;viaje=null}scrollTo({top:px,behavior:'instant'})}
+function paso(dir){const q=enParadas(px);let n;
+ if(!viaje)n=dir>0?Math.floor(q+.02)+1:Math.ceil(q-.02)-1;
+ else if(dir===Math.sign(viaje.b-viaje.a))n=dir>0?Math.min(viaje.i+1,Math.floor(q)+3):Math.max(viaje.i-1,Math.ceil(q)-3); // encadena
+ else n=dir>0?Math.floor(q)+1:Math.ceil(q)-1;                                                                         // regresa
+ ve(n)}
+
+// Rueda y trackpad: distingue un gesto nuevo de la cola de inercia del anterior
+const R={t:0,media:0,pico:0,suma:0,listo:true,ultimo:0,signo:0};
+addEventListener('wheel',e=>{if(e.ctrlKey||calm.matches||!W||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?H:1),m=Math.abs(d),g=Math.sign(d),n=e.timeStamp,hueco=n-R.t;R.t=n;
+ const nuevo=hueco>170||g!==R.signo||(n-R.ultimo>320&&m>R.media*1.7+6)||(n-R.ultimo>620&&m>=40&&m>=R.pico*.92);
+ if(nuevo){R.listo=true;R.suma=0;R.pico=0;R.media=m;R.signo=g}R.media=R.media*.75+m*.25;R.pico=Math.max(R.pico,m);R.suma+=m;
+ const y=viaje?px:scrollY;
+ if(!viaje&&y>=finCarta-1){ // en la carta el scroll es normal, salvo la inercia que sobró al llegar y el tope de arriba
+  if(g>0){if(!R.listo)e.preventDefault();return}
+  if(y>finCarta+1){if(y+d<finCarta){e.preventDefault();px=y;vel=0;R.listo=false;R.ultimo=n;ve(FRASES)}return}}
+ e.preventDefault();if(R.listo&&R.suma>5){R.listo=false;R.ultimo=n;if(!viaje)px=y;paso(g)}},{passive:false});
+
+// Dedo: la escena sigue al dedo y al soltar continúa con su misma velocidad
+addEventListener('touchstart',e=>{tactil=performance.now();if(e.touches.length>1||calm.matches||!W){dedo=null;return}const t=e.touches[0];dedo={x:t.clientX,y:t.clientY,ly:t.clientY,lt:e.timeStamp,v:0,p:viaje?px:scrollY,modo:0,meta:0}},{passive:true});
+addEventListener('touchmove',e=>{if(!dedo||e.touches.length>1)return;const t=e.touches[0],dy=dedo.y-t.clientY,n=e.timeStamp;
+ if(!dedo.modo){const dx=Math.abs(t.clientX-dedo.x);if(Math.abs(dy)<3&&dx<3)return;
+  dedo.modo=dedo.p>finCarta+1||(dedo.p>=finCarta-1&&dy>0)||(dedo.p<=0&&dy<0)||dx>Math.abs(dy)?2:1;if(dedo.modo===1){viaje=null;px=dedo.p}}
+ if(dedo.modo===2)return;if(e.cancelable)e.preventDefault();
+ dedo.v=mix(dedo.v,(dedo.ly-t.clientY)/Math.max(1,n-dedo.lt)*1000,.4);dedo.ly=t.clientY;dedo.lt=n;dedo.meta=clamp(dedo.p+dy*1.15,0,finCarta)},{passive:false});
+const alza=e=>{const f=dedo,n=e.timeStamp;dedo=null;tactil=performance.now();if(!f||f.modo!==1)return;
+ const mov=f.meta-f.p,v=n-f.lt>90?0:f.v,dir=Math.abs(v)>140?Math.sign(v):Math.abs(mov)>PASO*.18?Math.sign(mov):0,q=enParadas(px),q0=enParadas(f.p);
+ ve(dir>0?Math.max(Math.floor(q0+.02)+1,Math.floor(q)+1):dir<0?Math.min(Math.ceil(q0-.02)-1,Math.ceil(q)-1):Math.round(q))};
+addEventListener('touchend',alza,{passive:true});addEventListener('touchcancel',alza,{passive:true});
+// Si la inercia nativa sube desde la carta y se pasa del tope, la detiene ahí
+addEventListener('scroll',()=>{const y=scrollY;if(!viaje&&!dedo&&!calm.matches&&performance.now()-Math.max(tactil,R.t)<1500&&px>=finCarta-1&&y<finCarta-1){px=y;vel=0;R.listo=false;ve(FRASES)}},{passive:true});
+addEventListener('keydown',e=>{const k={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key],t=e.target.tagName;
+ if(!k||calm.matches||e.altKey||e.metaKey||e.ctrlKey||t==='SELECT'||(e.key===' '&&/^(A|BUTTON)$/.test(t)))return;
+ const y=viaje?px:scrollY;if(y>finCarta+1||(!viaje&&k>0&&y>=finCarta-1))return;e.preventDefault();if(e.repeat&&viaje)return;if(!viaje)px=y;paso(k)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(a.hash==='#carta'&&!calm.matches&&scrollY<finCarta-1){e.preventDefault();if(!viaje)px=scrollY;ve(FRASES)}else viaje=null});
+
+function bucle(ahora){requestAnimationFrame(bucle);const dt=Math.min(.1,(ahora-antes)/1000||.016);antes=ahora;if(!W)return;const p0=px,arrastra=dedo&&dedo.modo===1;
+ if(viaje){if(gira&&px>parada(FRASES-1)&&px<parada(FRASES-1)+H){lentos=dt>.085?lentos+1:0;if(lentos>5)gira=null}avanza(dt)}
+ else{let meta=arrastra?dedo.meta:scrollY;
+  if(calm.matches){px=meta<finCarta-1?parada(Math.min(FRASES,Math.round(enParadas(meta)))):meta;vel=0}
+  else{if(Math.abs(meta-px)>1.5*PASO&&!arrastra)px=meta-Math.sign(meta-px)*1.5*PASO;
+   if(px!==meta||vel){ // resorte críticamente amortiguado, igual a 60 que a 120 Hz
+    const o=2/INERCIA,e=Math.exp(-o*dt),d=px-meta,k=(vel+o*d)*dt;vel=(vel-o*k)*e;px=meta+(d+k)*e;if(Math.abs(px-meta)<.3&&Math.abs(vel)<4){px=meta;vel=0}}}
+  if(arrastra)scrollTo({top:px,behavior:'instant'})}
+ const s=(viaje?px:scrollY)>topeHoja-66;if(s!==solida)nav.classList.toggle('solida',solida=s);
+ const q=enParadas(px),m=s||q>.85;if(m!==oculta){oculta=m;marca.classList.toggle('no',!m)}
+ textos(q);if(px!==p0)dirty=true;pide(cuadroEn(px),cuadroEn(viaje?viaje.b:px));
+ if(dirty&&px<L){dirty=false;dibuja()}}
+let tam=0;const ro=new ResizeObserver(()=>{const fija=W&&!viaje&&!dedo&&scrollY<finCarta+2&&Math.abs(px-scrollY)<2,i=fija?Math.round(enParadas(px)):-1,wa=W,ha=H;mide();
+ if(!wa)px=scrollY;else if(i>=0&&(wa!==W||ha!==H)){px=parada(i);scrollTo({top:px,behavior:'instant'})} // al girar el teléfono conserva la frase
+ const t=W<900?Math.round(1344*cam.s*1.2*Math.min(devicePixelRatio||1,1.5)/32)*32:0,u=t>=1200?0:t;if(u!==tam){tam=u;hilo.postMessage({ancho:u})}});ro.observe(stk);ro.observe(hoja);
+document.fonts.load('400 100px "League Gothic"','BURGUESÍA').then(mide).catch(()=>{});
+
+/* ---------- Carga: primero 1 de cada 8 cuadros, para poder deslizar pronto ---------- */
+const espera={};let ids=0;
+const fija=(i,src)=>{const m=new Image();m.onload=()=>{if(!toma(i))mini.set(i,{i,b:m});dirty=true};m.src=src};
+async function paquete(n,op={}){const r=await fetch(n+'.json');if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer(),id=++ids;await new Promise(ok=>{espera[id]=ok;hilo.postMessage({paquete:b,id,...op},[b])});plan=''}
+const imagen=src=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=src});
+async function prepara(){try{gira=creaGiro(await imagen('final.webp'),await imagen('silueta.webp'),PERFIL);gira?.(1,0);dirty=true}catch{gira=null}} // sin WebGL2 la hamburguesa cruza sin girar
+fija(0,'base.webp');requestAnimationFrame(bucle);
+(async()=>{try{await paquete('serie-0',{mini:true});prepara();await paquete('recortes',{recortes:true});lleno.forEach(d=>d.r||(d.i<80&&lleno.delete(d.i)));plan='';await paquete('serie-1',{mini:true});await paquete('serie-2');await paquete('serie-3')}catch{fija(N-1,'final.webp')}})();
+}
+</script></body></html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Burguesía tres propuestas</title>
+<meta name="claude:search" content="Tres propuestas de sitio web para el restaurante de hamburguesas Burguesía, sobre fondo negro y con la hamburguesa en grande moviéndose con el scroll. Un selector permite comparar Revista, Cine y Cartel: titulares, carta, reservación y ubicación con estilos distintos. Landing page elegante, burger restaurant website, scrollytelling, comparación de diseños.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Instrument+Sans:wght@400;500;600&family=Jost:wght@300;400;500&family=League+Gothic&display=swap">
+<style>
+/* Un tema: negro. A = Revista (Bodoni), B = Cine (Jost), C = Cartel (League Gothic). Cada propuesta vive en su <main> y su CSS cuelga de #A, #B o #C. */
+:root{color-scheme:dark;--blanco:#f7f5f1;--gx:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}html{background:#000}
+body{margin:0;background:#000;color:var(--blanco);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-weight:400;text-wrap:balance}
+button,select{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer;min-height:44px}select option{background:#111;color:#fff}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+main[hidden]{display:none}.num{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.pista{height:620vh;position:relative}.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.stk::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:130px;background:linear-gradient(#000d,#0009 45%,transparent);pointer-events:none}
+nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:18px var(--gx)}nav b{margin-right:auto;font-weight:inherit}
+.v{position:absolute;z-index:2;opacity:0}.v.on{opacity:1}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.muestra{font-size:14px;opacity:.72}.copiado{min-height:1.6em;margin-top:14px;font-size:15px;overflow-wrap:anywhere}
+#sel{position:fixed;z-index:30;left:50%;bottom:12px;transform:translateX(-50%);display:flex;background:#fff;color:#000;border-radius:26px;padding:4px;box-shadow:0 4px 24px #000}
+#sel button{padding:0 18px;border-radius:22px;font-weight:600;font-size:15px}#sel [aria-pressed=true]{background:#000;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="sel" role="group" aria-label="Elegir propuesta"><button type="button" data-p="A">Revista</button><button type="button" data-p="B">Cine</button><button type="button" data-p="C">Cartel</button></div>
+
+<style>
+#A{--d:"Bodoni Moda",Didot,"Bodoni MT",serif}
+#A nav b{font:500 26px/1 var(--d)}#A .v{transition:opacity .5s}
+#A .v h2{font:500 clamp(38px,4.7vw,80px)/1.04 var(--d);letter-spacing:-.015em}
+#A .cab{z-index:4;inset:12vh var(--gx) auto}#A .cab h1{font:500 min(19.4vw,42vh)/.86 var(--d);letter-spacing:-.045em;margin-left:-.03em}
+#A .pie{left:var(--gx);bottom:max(11vh,84px);width:min(34vw,430px)}#A .pie p{font-size:clamp(18px,1.5vw,22px);margin-bottom:24px}
+#A .izq{left:var(--gx);top:50%;transform:translateY(-50%);width:min(37vw,620px)}#A .izq p{margin:20px 0 28px;font-size:19px;max-width:32ch}
+#A .ir,#A .nir{border-bottom:1px solid;padding:0 0 2px;font-size:18px}
+#A .boton{background:var(--blanco);color:#000;padding:14px 26px;font-weight:600}
+@media(max-width:899px){#A .cab{top:12vh}#A .cab h1{font-size:20vw}#A .izq{top:auto;transform:none;bottom:max(12vh,92px);width:auto;right:var(--gx)}#A .v h2{font-size:clamp(36px,9.4vw,72px)}#A .izq p{margin:12px 0 18px}#A .pie{width:auto;right:var(--gx)}}
+</style>
+<main id="A" hidden><section class="pista"><div class="stk"><nav><b>Burguesía</b><button type="button" data-ir="carta">La carta</button><button type="button" data-ir="mesa">Reservar</button></nav>
+<div class="v cab on" data-t="0"><h1>Burguesía</h1></div>
+<div class="v pie on" data-t="0"><p>Hamburguesas para quien ya aprendió a darse gusto.</p><button type="button" class="boton" data-ir="mesa">Reservar mesa</button></div>
+<div class="v izq" data-t="1"><h2>Hay noches que piden mantel. Y hay noches que piden esto.</h2></div>
+<div class="v izq" data-t="2"><h2>Ven con hambre. De lo demás nos encargamos.</h2></div>
+<div class="v izq" data-t="3"><h2>Pídela para celebrar. O celebra que la pediste.</h2></div>
+<div class="v izq" data-t="4"><h2>Te mereces una cena así entre semana.</h2><p>Abrimos hasta la medianoche. Tú pones la hora, nosotros la mesa.</p><button type="button" class="boton" data-ir="mesa">Reservar mesa</button></div>
+</div></section>
+
+<style>
+#A .carta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:100vh}
+#A .carta figure{margin:0;background:url(detalle.webp) 62% 50%/cover;min-height:70vw}
+@media(min-width:900px){#A .carta figure{min-height:0}}
+#A .hoja{background:#f7f7f4;color:#0b0b0b;padding:clamp(48px,7vw,112px) clamp(20px,6vw,104px)}
+#A .hoja h2,#A .mesa h2{font:500 clamp(44px,5.6vw,92px)/.95 var(--d);letter-spacing:-.03em}
+#A .hoja>p{margin:18px 0 clamp(28px,4vw,56px);max-width:40ch}
+#A .hoja li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:18px 0;border-top:1px solid #0b0b0b}
+#A .hoja h3{font:500 clamp(25px,2.4vw,36px)/1.1 var(--d)}#A .hoja li b{font-weight:500;font-size:20px;align-self:center}#A .hoja li p{grid-column:1/-1;max-width:44ch}
+#A .hoja .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:8px 0 26px;border-top:1px solid}#A .hoja .ex li{border:0;padding:12px 0 0;display:flex;justify-content:space-between;gap:12px}#A .hoja .ex b{font-size:17px}
+@media(max-width:899px){#A .carta{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){#A .hoja .ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="carta" data-s="carta"><figure role="img" aria-label="Acercamiento a una hamburguesa con queso fundido"></figure><div class="hoja"><h2>La carta</h2><p>Corta a propósito. Todo lo que está aquí es lo que pediríamos nosotros.</p><ul data-carta="A"></ul><ul class="ex" data-ex></ul><p class="muestra">Platillos y precios de ejemplo, en pesos.</p></div></section>
+<style>
+#A .mesa{padding:clamp(80px,12vw,190px) var(--gx) clamp(56px,7vw,110px)}#A .mesa h2{margin-bottom:clamp(28px,4vw,56px)}
+#A .frase{font:400 clamp(28px,4.3vw,68px)/1.42 var(--d);letter-spacing:-.01em;max-width:21em}
+#A .frase select{font-style:italic;border-bottom:1px solid;padding:0 .1em;max-width:100%;appearance:none;min-height:0;line-height:1.15}
+#A .mesa .boton{margin-top:36px}#A .datos{display:flex;flex-wrap:wrap;gap:24px clamp(32px,7vw,120px);border-top:1px solid #6a6864;margin-top:clamp(56px,8vw,120px);padding-top:28px}#A .datos p{max-width:30ch}
+</style>
+<section class="mesa" data-s="mesa"><h2>Tu mesa</h2><p class="frase">Quiero una mesa para <select data-r="gente" aria-label="Personas"></select> el <select data-r="dia" aria-label="Día"></select> a las <select data-r="hora" aria-label="Hora"></select>.</p><button type="button" class="boton" data-copiar>Copiar solicitud</button><p class="copiado" role="status"></p>
+<div class="datos"><p>Avenida del Teatro 18, Centro</p><p>Martes a domingo,<br>de 18:00 a 00:00</p><p>Reservaciones y WhatsApp<br><span class="num">555 010 0118</span></p><p class="muestra">Dirección, horario y teléfono de ejemplo.</p></div></section></main>
+
+<style>
+#B{--d:Jost,Futura,"Century Gothic",sans-serif;font-family:var(--d);--sub:#ffe27a}
+#B nav b{font:400 19px/1 var(--d);letter-spacing:.34em;text-transform:uppercase}
+#B .stk::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000c);z-index:1;pointer-events:none}
+#B .tit{inset:15vh 0 auto;text-align:center;transition:opacity .7s}#B .tit h1{font:300 min(10.6vw,170px)/1 var(--d);letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase}
+#B .sub{left:var(--gx);right:var(--gx);bottom:max(13vh,92px);text-align:center}
+#B .sub p{font:400 clamp(25px,2.7vw,44px)/1.25 var(--d);color:var(--sub);text-shadow:0 0 3px #000,0 1px 3px #000,0 2px 18px #000;text-wrap:balance;max-width:26em;margin:auto}
+#B .boton{border:1px solid var(--blanco);background:#000a;padding:12px 30px;margin-top:22px;font-size:18px}#B .boton:hover{background:var(--blanco);color:#000}
+@media(max-width:640px){#B nav b{font-size:15px;letter-spacing:.22em}#B .tit{top:16vh}}
+</style>
+<main id="B" hidden><section class="pista"><div class="stk"><nav><b>Burguesía</b><button type="button" data-ir="carta">Carta</button><button type="button" data-ir="mesa">Reservar</button></nav>
+<div class="v tit on" data-t="0"><h1>Burguesía</h1></div>
+<div class="v sub on" data-t="0"><p>Esta semana le dijiste que sí a todo el mundo.</p></div>
+<div class="v sub" data-t="1"><p>A la junta de las ocho. Al favor. A la cena de compromiso.</p></div>
+<div class="v sub" data-t="2"><p>Hoy apagas el teléfono y pides lo que de verdad se te antoja.</p></div>
+<div class="v sub" data-t="3"><p>Sin prisa. Sin compartir, si no quieres.</p></div>
+<div class="v sub" data-t="4"><p>Esta noche te toca a ti.</p><button type="button" class="boton" data-ir="mesa">Reservar mesa</button></div>
+</div></section>
+<style>
+#B .cred{padding:clamp(80px,11vw,170px) var(--gx);text-align:center}#B .cred h2,#B .fun h2{font:300 clamp(34px,4.4vw,68px)/1.1 var(--d)}
+#B .cred ul{max-width:980px;margin:clamp(36px,5vw,72px) auto 0}
+#B .cred li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(18px,3vw,44px);padding:14px 0;text-align:left}#B .cred li>:first-child{text-align:right;color:#bdb8ae;font-size:18px;line-height:1.4;align-self:center}
+#B .cred h3{font:400 clamp(23px,2.5vw,36px)/1.15 var(--d)}#B .cred li b{font-weight:400;font-size:19px;color:var(--sub)}
+#B .cred .ex li{padding:4px 0}#B .cred .ex b{font-size:18px}#B .cred .muestra{margin-top:40px}
+#B .pano{height:min(56vw,78vh);background:url(foto.webp) 50% 58%/cover;display:grid;align-items:end;justify-items:center;padding:0 var(--gx) 44px}
+#B .pano p{font:400 clamp(23px,2.5vw,40px)/1.25 var(--d);color:var(--sub);text-shadow:0 0 3px #000,0 2px 18px #000;text-align:center;text-wrap:balance}
+#B .fun{padding:clamp(72px,9vw,140px) var(--gx);max-width:1160px;margin:auto}#B .fun h2{text-align:center;margin-bottom:clamp(32px,4vw,60px)}
+#B fieldset{border:0;padding:0;margin:0 0 26px;display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:8px 20px}#B legend{float:left;font-size:19px;padding:0}
+#B .ch{display:flex;flex-wrap:wrap;gap:8px}#B .ch button{padding:8px 20px;border:1px solid #6b675f;font-size:18px;min-height:48px}#B .ch [aria-pressed=true]{background:var(--sub);border-color:var(--sub);color:#000}
+#B .fin{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;border-top:1px solid #4a4741;padding-top:28px;justify-content:space-between}#B .fin .boton{margin:0}#B .fin p{font-size:18px}
+@media(max-width:640px){#B fieldset{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cred" data-s="carta"><h2>En orden de aparición</h2><ul data-carta="B"></ul><ul class="ex" data-ex></ul><p class="muestra">Platillos y precios de ejemplo, en pesos.</p></section>
+<div class="pano"><p>La cuenta se olvida. La primera mordida, no.</p></div>
+<section class="fun" data-s="mesa"><h2>Funciones de esta semana</h2><fieldset><legend>Día</legend><div class="ch" data-r="dia"></div></fieldset><fieldset><legend>Hora</legend><div class="ch" data-r="hora"></div></fieldset><fieldset><legend>Lugares</legend><div class="ch" data-r="gente"></div></fieldset>
+<div class="fin"><p>Avenida del Teatro 18, Centro<br>WhatsApp <span class="num">555 010 0118</span> <span class="muestra">(datos de ejemplo)</span></p><button type="button" class="boton" data-copiar>Copiar solicitud</button></div><p class="copiado" role="status"></p></section></main>
+
+<style>
+#C{--d:"League Gothic",Impact,"Arial Narrow",sans-serif;--vino:#7d1424;--rosa:#f3c9c4}
+#C nav b{font:400 30px/1 var(--d);text-transform:uppercase}
+#C .stk::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#000b,transparent 46%)}
+#C .txt{left:var(--gx);bottom:max(12vh,88px);width:min(33vw,520px);transition:opacity .3s}
+#C .txt h2{font:400 clamp(46px,min(5.4vw,9.4vh),104px)/.92 var(--d);text-transform:uppercase}#C .txt p{font-size:19px;margin:16px 0 22px;max-width:30ch}
+#C .boton{background:var(--vino);color:#fff;font:400 27px/1 var(--d);text-transform:uppercase;padding:13px 28px 11px;min-height:54px}#C .boton:hover{background:#9c1c2f}
+#C .txt .boton{margin-top:22px}#C .txt p+.boton{margin-top:0}
+@media(max-width:899px){#C .txt{width:auto;right:var(--gx)}#C .stk::after{background:linear-gradient(transparent 50%,#000c 78%)}#C .txt h2{font-size:clamp(46px,13vw,96px)}}
+</style>
+<main id="C" hidden><section class="pista"><div class="stk"><h1 class="oculto">Burguesía</h1><nav><b>&nbsp;</b><button type="button" data-ir="carta">Carta</button><button type="button" data-ir="mesa">Reservar</button></nav>
+<div class="v txt on" data-t="0"><h2>El lujo se come con las manos</h2><button type="button" class="boton" data-ir="mesa">Quiero mesa</button></div>
+<div class="v txt" data-t="1"><h2>Sube de clase sin cambiarte de zapatos</h2></div>
+<div class="v txt" data-t="2"><h2>Cena como si ya te hubieran ascendido</h2></div>
+<div class="v txt" data-t="3"><h2>Quien la prueba deja de compartir</h2></div>
+<div class="v txt" data-t="4"><h2>Hazte burgués esta noche</h2><p>No pedimos apellido ni corbata. Solo que llegues con hambre.</p><button type="button" class="boton" data-ir="mesa">Quiero mesa</button></div>
+</div></section>
+<style>
+#C .lista{padding:clamp(64px,8vw,130px) 0 0}#C .lista details{border-top:1px solid #57464a}#C .lista details:last-child{border-bottom:1px solid #57464a}
+#C summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:24px;padding:.12em var(--gx) .06em;font:400 clamp(58px,11.6vw,190px)/.98 var(--d);text-transform:uppercase}#C summary::-webkit-details-marker{display:none}
+#C summary b{font:400 clamp(26px,3.6vw,60px)/1 var(--d);margin-left:auto;color:var(--rosa)}#C details[open] summary,#C summary:hover{background:var(--vino)}
+#C .abre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:var(--vino);align-items:end}#C .abre p{padding:clamp(20px,3vw,48px) var(--gx);font-size:clamp(19px,1.8vw,27px);line-height:1.4}
+#C .abre i{display:block;height:clamp(200px,27vw,430px);background:url(queso.webp) 50%/cover}
+#C .lados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px;padding:40px var(--gx) 20px}#C .lados li{display:flex;justify-content:space-between;gap:14px;font-size:19px}#C .lados b{font-weight:600}#C .lista .muestra{padding:0 var(--gx) clamp(56px,7vw,110px)}
+#C .club{background:var(--vino);color:#fff;padding:clamp(56px,8vw,130px) var(--gx)}#C .club h2{font:400 clamp(64px,13.4vw,220px)/.84 var(--d);text-transform:uppercase}
+#C .club form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(16px,3vw,48px);margin:clamp(28px,4vw,60px) 0 28px}#C label{display:block;font-size:17px}
+#C .club select{display:block;width:100%;font:400 clamp(32px,3.7vw,60px)/1.1 var(--d);border-bottom:2px solid;padding:4px 0;text-transform:uppercase}
+#C .club .boton{background:#fff;color:#000}#C .dir{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:clamp(40px,6vw,90px)}
+@media(max-width:700px){#C .abre,#C .club form{grid-template-columns:minmax(0,1fr)}#C .lados{grid-template-columns:minmax(0,1fr);gap:14px}#C summary{font-size:15.5vw}}
+</style>
+<section class="lista" data-s="carta"><h2 class="oculto">Carta</h2><div data-carta="C"></div><ul class="lados" data-ex></ul><p class="muestra">Platillos y precios de ejemplo, en pesos. La foto es la misma en todos hasta tener las reales.</p></section>
+<section class="club" data-s="mesa"><h2>Aparta<br>tu lugar</h2><form><label>Día<select data-r="dia"></select></label><label>Hora<select data-r="hora"></select></label><label>Personas<select data-r="gente"></select></label></form><button type="button" class="boton" data-copiar>Copiar solicitud</button><p class="copiado" role="status"></p>
+<div class="dir"><p>Avenida del Teatro 18, Centro</p><p>Martes a domingo, de 18:00 a 00:00</p><p>WhatsApp <span class="num">555 010 0118</span></p><p class="muestra">Datos de ejemplo.</p></div></section></main>
+
+<canvas id="cv" aria-hidden="true"></canvas>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- Contenido compartido ---------- */
+const CARTA=[['La Burguesa',219,'La que nos dio nombre. Res sellada, cheddar que no se queda quieto y pan brioche.'],['La Heredera',259,'Brie, higo y tocino. Dulce, salada y consentida desde la cuna.'],['El Magnate',289,'Doble de todo, con mantequilla de trufa. Para cerrar tratos o para olvidarlos.'],['La Bohemia',199,'Portobello a las brasas y queso de cabra. No extraña a nadie.']];
+const EX=[['Papas con parmesano',95],['Aros de cebolla',89],['Tarta vasca',115],['Carajillo',129],['Gin de pepino',139],['Copa de tinto',119]];
+$$('[data-carta]').forEach(e=>{const t=e.dataset.carta;e.innerHTML=CARTA.map(([n,p,d],i)=>t==='A'?`<li><h3>${n}</h3><b class="num">$${p}</b><p>${d}</p></li>`:t==='B'?`<li><p>${d}</p><div><h3>${n}</h3><b class="num">$${p}</b></div></li>`:`<details name="carta" ${i?'':'open'}><summary>${n}<b class="num">$${p}</b></summary><div class="abre"><p>${d}</p><i></i></div></details>`).join('')});
+$$('[data-ex]').forEach(e=>{const b=e.closest('#B');e.innerHTML=EX.map(([n,p])=>b?`<li><b class="num">$${p}</b><span>${n}</span></li>`:`<li><span>${n}</span><b class="num">$${p}</b></li>`).join('')});
+
+/* ---------- Reservación: un solo estado para las tres ---------- */
+const dias=[];for(let i=0,d=new Date();dias.length<5;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==1)dias.push(x.toLocaleDateString('es-MX',{weekday:'long',day:'numeric'}).replace(',',''))}
+const OP={dia:dias,hora:['18:30','19:30','20:30','21:30','22:30'],gente:['uno','dos','tres','cuatro','seis','ocho']},R={dia:dias[0],hora:'20:30',gente:'dos'};
+function reserva(){$$('[data-r]').forEach(e=>{const k=e.dataset.r;if(e.tagName==='SELECT'){if(!e.options.length)e.innerHTML=OP[k].map(o=>`<option>${o}</option>`).join('');e.value=R[k];if(e.closest('#A')){const c=document.createElement('canvas').getContext('2d'),s=getComputedStyle(e);c.font=`italic 400 100px ${s.fontFamily}`;e.style.width=(c.measureText(R[k]).width/100+.35)+'em'}}
+ else e.innerHTML=OP[k].map(o=>`<button type="button" aria-pressed="${o===R[k]}" data-v="${o}">${o}</button>`).join('')})}
+document.addEventListener('change',e=>{const k=e.target.dataset?.r;if(k){R[k]=e.target.value;reserva()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v){const h=b.parentNode,k=h.dataset.r;R[k]=b.dataset.v;reserva();$$('button',h).find(x=>x.dataset.v===R[k]).focus()}
+ else if(b.dataset.p)elige(b.dataset.p);
+ else if(b.dataset.ir)$(`[data-s=${b.dataset.ir}]`,on).scrollIntoView({behavior:'auto'});
+ else if('copiar'in b.dataset){const t=`Hola, quiero reservar en Burguesía. Día: ${R.dia}. Hora: ${R.hora}. Personas: ${R.gente}.`,m=$('.copiado',on);try{await navigator.clipboard.writeText(t);m.textContent='Solicitud copiada. Pégala en WhatsApp al 555 010 0118.'}catch{m.textContent=t}}});
+
+/* ---------- Escena ---------- */
+const N=158,cv=$('#cv'),cx=cv.getContext('2d'),aux=document.createElement('canvas'),ax=aux.getContext('2d'),img=Array(N).fill(null),mas=Array(N).fill(null);
+let on=null,P='',W=0,H=0,D=1,cur=0,dirty=true;
+// Cámara: s = escala, x = dónde cae el centro del video, y = borde superior del video
+const CAM={
+ A(p){if(W<900){const s=1.12*W/820;return{s,x:W*.6,y:H*.46-400*s}}const s=Math.min(.74*W/820,.93*H/640);return{s,x:W*1.09-418*s,y:H*.03}},
+ B(p){const z=mix(1.95,1.2,1-(1-p)**1.6),s=Math.max(W<900?1.05*W/820:W/1344,W<900?0:H/768)*(W<900?mix(1.5,1.06,p):z);return{s,x:W*mix(.64,W<900?.6:.7,p),y:H*(W<900?.47:mix(.62,.5,p))-mix(455,368,p)*s}},
+ C(p){if(W<900){const s=1.2*W/820;return{s,x:W*.64,y:H*.45-400*s}}const s=Math.min(.76*W/820,.95*H/640)*mix(.96,1.04,p);return{s,x:W*1.1-418*s,y:H*.98-690*s}}};
+const cerca=(a,f)=>{for(let d=0;d<N;d++){if(a[f-d])return a[f-d];if(a[f+d])return a[f+d]}};
+function dibuja(q){
+ const p=clamp((q-.03)/.83),pasos=[0,30,48,76,120,157];let f=Math.round(p*(N-1));if(calm.matches)f=pasos[Math.round(p*5)];
+ const m=cerca(img,f),{s,x:c,y}=CAM[P](p),w=1344*s,h=768*s,x=c-672*s;
+ cx.globalCompositeOperation='source-over';cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+ if(m){
+  cx.drawImage(m,x,y,w,h);
+  const g=(a,b,c2,d,rx,ry,rw,rh)=>{const l=cx.createLinearGradient(a,b,c2,d);l.addColorStop(0,'#000');l.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=l;cx.fillRect(rx,ry,rw,rh)};
+  if(x>-w*.16)g(x-1,0,x+w*.2,0,x-2,y-2,w*.2+2,h+4);
+  if(x+w<W+w*.1)g(x+w+1,0,x+w*.86,0,x+w*.86,y-2,w*.14+3,h+4);
+  if(y>-h*.05)g(0,y-1,0,y+h*mix(.14,.03,clamp((p-.86)/.08)),x-2,y-2,w+4,h*.16);
+  if(y+h<H+h*.1)g(0,y+h+1,0,y+h*.84,x-2,y+h*.84,w+4,h*.16+3);
+  if(P==='C'){ // la palabra va detrás: se suma a lo oscuro y encima se dibuja la hamburguesa recortada
+   const t='BURGUESÍA',ancho=W>=900;cx.font='400 100px "League Gothic",Impact,"Arial Narrow",sans-serif';
+   const u=cx.measureText(t).width/100,fs=Math.min(W*.915/u,ancho?H*.62:1e4),est=ancho?W*.9/(u*fs):1;
+   cx.save();cx.globalCompositeOperation='lighten';cx.fillStyle='#7d1424';cx.font=cx.font.replace('100px',fs+'px');cx.textBaseline='alphabetic';
+   cx.translate(W*.05,(ancho?72:H*.115)+fs*.88);cx.scale(Math.min(est,1.5),1);cx.fillText(t,0,0);cx.restore();
+   const k=cerca(mas,f);if(k&&img[f]&&mas[f]){ax.globalCompositeOperation='copy';ax.drawImage(k,x,y,w,h);ax.globalCompositeOperation='source-in';ax.drawImage(m,x,y,w,h);if(y>0){const z=h*mix(.14,.02,clamp((p-.86)/.08)),l=ax.createLinearGradient(0,y,0,y+z);l.addColorStop(0,'#000');l.addColorStop(1,'rgba(0,0,0,0)');ax.globalCompositeOperation='destination-out';ax.fillStyle=l;ax.fillRect(0,y-2,W,z+2)}cx.drawImage(aux,0,0,W,H)}
+  }
+ }
+ for(let k=1;k<9;k++)img[f+k]?.decode?.().catch(()=>{});
+ const T=[[-1,.15],[.2,.36],[.42,.58],[.64,.79],[.86,2]].findIndex(([a,b])=>q>=a&&q<=b);
+ $$('.v',on).forEach(e=>{const v=+e.dataset.t===T;if(e.classList.contains('on')!==v)e.classList.toggle('on',v);if(e.inert===v)e.inert=!v});
+}
+function mide(){const k=$('.stk',on);W=k.clientWidth;H=k.clientHeight;if(!W)return;D=Math.min(devicePixelRatio||1,1.6);for(const[c,x]of[[cv,cx],[aux,ax]]){c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);x.imageSmoothingQuality='high'}dirty=true}
+const ro=new ResizeObserver(mide);
+const NOM={A:'revista',B:'cine',C:'cartel'};
+function elige(p){if(p===P)return;let y=scrollY,s=null;
+ if(on){const ss=$$('[data-s]',on),k=ss.filter(e=>e.getBoundingClientRect().top<innerHeight*.5).pop();s=k&&k.dataset.s;on.hidden=true;ro.disconnect()}
+ P=p;on=$('#'+p);on.hidden=false;$('.stk',on).prepend(cv);ro.observe($('.stk',on));mide();reserva();
+ scrollTo(0,s?$(`[data-s=${s}]`,on).offsetTop:y);cur=pos();dirty=true;
+ $$('#sel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));if(location.hash!=='#'+NOM[p])history.replaceState(null,'','#'+NOM[p])}
+const pos=()=>{const e=$('.pista',on);return clamp(scrollY/(e.offsetHeight-H))};
+const lee=()=>Object.keys(NOM).find(k=>'#'+NOM[k]===location.hash);
+addEventListener('hashchange',()=>{const k=lee();if(k)elige(k)});elige(lee()||'A');
+document.fonts.ready.then(()=>{dirty=true;reserva()});document.fonts.load('400 100px "League Gothic"','BURGUESÍA').then(()=>dirty=true).catch(()=>{});
+
+const carga=(a,i,src)=>new Promise(r=>{const m=new Image();m.onload=()=>{a[i]=m;dirty=true;r()};m.onerror=r;m.src=src});
+const paquete=async(n,a)=>{const r=await fetch(n+'.json');if(!r.ok)throw Error(r.status);const d=await r.json();await Promise.all(d.map(([i,b])=>carga(a,i,URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/webp'})))))};
+carga(img,0,'base.webp');
+// 1 de cada 8 cuadros primero; el resto se rellena mientras la persona ya está deslizando
+(async()=>{try{await paquete('toma-0',img);paquete('recorte',mas).catch(()=>{});for(const k of[1,2,3])await paquete('toma-'+k,img)}catch{if(!img[N-1])carga(img,N-1,'final.webp')}})();
+(function loop(){requestAnimationFrame(loop);if(!W||scrollY>$('.pista',on).offsetHeight)return;
+ const t=pos(),d=t-cur;if(Math.abs(d)>.0002){cur=calm.matches?t:cur+d*.15;dirty=true}else if(cur!==t){cur=t;dirty=true}
+ if(dirty){dirty=false;dibuja(cur)}})();
+}
+</script></body></html>

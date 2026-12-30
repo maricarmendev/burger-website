@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Siete Capas hamburguesas</title>
+<meta name="claude:search" content="Sitio de un restaurante de hamburguesas donde el scroll arma la hamburguesa capa por capa: pan, lechuga, tomate, carne, queso, cebolla y tapa. Incluye menú ilustrado, un armador para crear tu propia hamburguesa, carrito en forma de comanda, horarios y ubicación. Fondo negro que pasa a campos de color queso, tomate y cebolla morada. Landing page, scrollytelling, burger restaurant website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Paleta tomada de la hamburguesa. Un solo tema: la pizarra negra es parte del concepto. */
+:root{color-scheme:dark;--negro:#000;--hueso:#fbf3e6;--queso:#ffb419;--tomate:#c5281a;--cebolla:#4b1540;--lila:#e9b9e4;--lechuga:#8fce3c;--pan:#eb9a4c;
+--gx:max(5vw,18px);--disp:Anybody,"Arial Black",Impact,sans-serif;--txt:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;background:var(--negro)}
+body{margin:0;background:var(--negro);color:var(--hueso);font:17px/1.5 var(--txt);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:900;font-stretch:130%;line-height:.95;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,68px)}p{margin:0;max-width:52ch}a{color:inherit}ul{list-style:none;margin:0;padding:0}
+button,.btn{font:600 16px/1.2 var(--txt);min-height:46px;cursor:pointer;border:0;border-radius:6px;color:inherit;background:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;text-decoration:none;background:var(--b,#000);color:var(--t,#fff)}
+.btn:active{transform:translateY(2px)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(56px,8vw,120px) var(--gx)}.in{max-width:1240px;margin:auto}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);padding:0 var(--gx);background:#000}
+nav a{text-decoration:none;font-weight:500;padding:12px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+nav .logo{font:900 20px/1 var(--disp);font-stretch:130%;margin-right:auto;white-space:nowrap}
+#ped{background:var(--queso);color:#000;padding:0 16px;min-height:44px;white-space:nowrap}
+@media(max-width:640px){nav .op{display:none}nav .logo{font-size:17px}}
+</style>
+<nav aria-label="Principal"><a class="logo" href="#inicio">Siete Capas</a><a href="#menu">Menú</a><a class="op" href="#arma">Arma la tuya</a><a class="op" href="#visita">Visítanos</a><button id="ped" type="button">Pedido <span id="cnt" class="num">0</span></button></nav>
+
+<style>
+#inicio{height:760vh;position:relative}
+.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:var(--gx);bottom:13vh;width:min(39vw,560px);opacity:0;transition:opacity .28s}
+.cap.on{opacity:1}
+.cap h1,.cap h2{font-size:clamp(44px,5.7vw,104px);line-height:.86;margin-bottom:.32em;color:var(--c,var(--hueso));white-space:nowrap;font-variation-settings:"wdth" 130}
+.cap p{font-size:clamp(17px,1.35vw,21px);max-width:36ch}
+.cap .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#hint{position:absolute;left:var(--gx);bottom:4.5vh;font-size:15px;transition:opacity .3s}
+#hint::after{content:"";display:inline-block;width:9px;height:9px;margin-left:10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);animation:baja 1.6s 3 ease-in-out}
+@keyframes baja{50%{translate:0 5px}}
+#rail{position:absolute;right:max(1.6vw,12px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;width:46px}
+#rail button{min-height:0;height:30px;padding:0;display:grid;place-items:center;border-radius:0}
+#rail i{display:block;width:34px;height:var(--h);border-radius:var(--r,3px);background:var(--c);opacity:.22;transform:scaleX(.6);transition:.3s cubic-bezier(.3,1.7,.5,1)}
+#rail .on i{opacity:1;transform:none}#rail button:hover i{opacity:.7}
+@media(max-width:899px){
+ .cap{width:auto;right:var(--gx);bottom:auto;top:59%}.cap h1,.cap h2{font-size:clamp(42px,13vw,92px)}#hint{bottom:2.6vh}.cap p{max-width:44ch}
+ #rail{top:84px;right:6px;transform:none}#rail button{height:24px}#rail i{width:26px}
+}
+@media(max-width:899px) and (max-height:620px){.cap p{font-size:16px}.cap .acts{margin-top:12px}}
+</style>
+<section id="inicio" aria-label="Cómo se arma la hamburguesa"><div class="stk">
+<canvas id="cv" role="img" aria-label="Hamburguesa que se arma capa por capa sobre una pizarra negra"></canvas>
+<div class="cap on"><h1>Siete<br>Capas</h1><p>Hamburguesas a la plancha, armadas de abajo hacia arriba. La primera capa es el pan, tostado con mantequilla.</p><div class="acts"><a class="btn" style="--b:var(--queso);--t:#000" href="#menu">Ver el menú</a></div></div>
+<div class="cap" style="--c:var(--lechuga)"><h2>Lechuga</h2><p>Va hasta abajo por una razón: detiene el jugo y el pan llega crujiente a la última mordida.</p></div>
+<div class="cap" style="--c:#ff5a40"><h2>Tomate</h2><p>Dos rebanadas gruesas, cortadas al momento, con un poco de sal antes de que caiga la carne.</p></div>
+<div class="cap" style="--c:#c98a6b"><h2>Carne</h2><p>150 gramos de res molida cada mañana. Plancha muy caliente, costra oscura y una sola vuelta.</p></div>
+<div class="cap" style="--c:var(--queso)"><h2>Queso</h2><p>Se pone sobre la carne cuando todavía está en la plancha. Por eso cae así por los lados.</p></div>
+<div class="cap" style="--c:var(--lila)"><h2>Cebolla</h2><p>Morada, cruda y en aros. Corta la grasa del queso y truena al morder.</p></div>
+<div class="cap" style="--c:var(--pan)"><h2>Lista</h2><p>La tapa con ajonjolí cierra la séptima capa. Se llama La Siete y cuesta <b class="num">$149</b>.</p><div class="acts"><button class="btn" style="--b:var(--queso);--t:#000" data-add="siete" type="button">Agregar a mi pedido</button><a class="btn" style="--b:#2b2622" href="#menu">Ver las demás</a></div></div>
+<div id="hint" role="status">Desliza para armarla</div>
+<div id="rail" role="group" aria-label="Ir a una capa"></div>
+</div></section>
+
+<style>
+#menu{background:var(--queso);color:#000;position:relative;padding-bottom:clamp(120px,15vw,210px)}
+.top{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between}
+#line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,56px)}
+#line li{display:grid;grid-template-rows:subgrid;grid-row:span 4}
+#line .pic{display:flex;align-items:end;justify-content:center;border-bottom:8px solid #000;padding:0 9%}
+.burg{display:block;width:100%;height:auto;overflow:visible}
+#line .pic .burg g{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){#line li:hover .burg g{transform:translateY(calc(var(--i)*-7px))}}
+#line h3{font-size:clamp(20px,2vw,28px);padding:20px 16px 0 0}#line p{font-size:16px;padding:8px 20px 16px 0}
+#line .buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}#line .buy b{font:900 26px/1 var(--disp)}
+#ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,6vw,96px);margin-top:20px}
+#ext li{display:flex;align-items:center;gap:14px;border-bottom:2px solid #000;padding:8px 0}#ext span{flex:1;font-weight:600;font-size:18px}
+#ext button{width:46px;padding:0;background:#000;color:#fff;font-size:22px}
+.nota{font-size:14px;margin-top:22px}
+.drip{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(60px,9vw,130px);display:block}
+@media(max-width:899px){#line{grid-template-columns:repeat(2,minmax(0,1fr))}#line li{padding-bottom:44px}}
+@media(max-width:640px){#ext{grid-template-columns:minmax(0,1fr)}#line p{padding-right:12px}}
+</style>
+<section id="menu" class="band"><div class="in">
+<div class="top"><h2>Cuatro formas<br>de apilar</h2><p>Todas salen de la misma plancha. Cambia lo que va entre los panes.</p></div>
+<ul id="line"></ul>
+<h3 style="font-size:28px;margin-top:clamp(48px,6vw,84px)">Para acompañar</h3><ul id="ext"></ul>
+<p class="nota">Menú, precios y datos del local son de ejemplo. Precios en pesos, IVA incluido.</p></div>
+<svg class="drip" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#c5281a" d="M0 130V30C40 30 52 34 58 66S92 96 98 62 118 26 160 26 214 34 222 84 262 124 270 80 290 28 340 28 420 30 430 52 462 72 470 48 500 26 560 26 624 36 632 92 676 122 684 78 706 28 760 28 830 28 838 58 872 80 880 52 906 28 950 28 1010 34 1018 74 1056 104 1064 66 1084 28 1120 28 1180 28 1200 30V130Z"/></svg>
+</section>
+
+<style>
+#arma{background:var(--tomate);color:#fff}
+.duo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+#torre{height:clamp(340px,44vw,560px);display:flex;align-items:end;justify-content:center;border-bottom:8px solid #000}
+#torre svg{height:100%;width:100%;overflow:visible}
+#torre .new{animation:cae .42s cubic-bezier(.4,0,.6,1.35)}@keyframes cae{from{transform:translateY(-160px)}}
+#chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0}
+#chips button{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#8f170c;text-align:left}#chips button:hover:enabled{background:#74100a}
+#chips i{flex:none;width:26px;height:14px;border-radius:4px;background:var(--c)}#chips span{flex:1}
+.tot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.tot b{font:900 40px/1 var(--disp);margin-right:auto}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}#torre{height:320px}.tot b{width:100%}.tot .btn{flex:1 1 auto}}
+@media(max-width:400px){#chips button{padding:10px;gap:8px;font-size:15px}}
+</style>
+<section id="arma" class="band"><div class="in duo">
+<div id="torre" role="img" aria-label="Tu hamburguesa"></div>
+<div><h2>Arma la tuya</h2><p style="margin-top:16px">El pan va incluido en los $69. Toca un ingrediente y cae encima del anterior, en el orden que quieras.</p>
+<div id="chips"></div><p id="msg" role="status" style="min-height:1.5em;margin-bottom:16px"></p>
+<div class="tot"><b class="num" id="tot"></b><button class="btn" id="undo" type="button" style="--b:#8f170c">Quitar la última</button><button class="btn" id="mia" type="button" style="--b:#fff;--t:#000">Agregar a mi pedido</button></div></div>
+</div></section>
+
+<style>
+#visita{background:var(--cebolla);color:#fff;position:relative;overflow:hidden}
+#visita .in{position:relative}#visita .duo{align-items:start;margin-top:clamp(32px,4vw,56px)}
+#visita h3{color:var(--lila);font-size:22px;margin-bottom:14px}
+.aros{position:absolute;right:-12vw;top:-12vw;width:min(62vw,820px)}
+#hrs li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #8b5380}
+#hrs .hoy{background:var(--lila);color:#2b0a24;font-weight:700;padding-inline:14px;margin-inline:-14px;border:0}
+.dir{font:800 clamp(22px,2.6vw,34px)/1.2 var(--disp);max-width:16em}
+footer{background:#2b0a24;color:#fff;padding:32px var(--gx)}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}
+</style>
+<section id="visita" class="band"><svg class="aros" viewBox="0 0 400 400" aria-hidden="true" fill="none"><g stroke-width="17" stroke="#5f2153"><circle cx="200" cy="200" r="185"/><circle cx="203" cy="198" r="148"/><circle cx="198" cy="202" r="111"/><circle cx="201" cy="199" r="75"/><circle cx="200" cy="200" r="38"/></g></svg>
+<div class="in"><h2>Come aquí,<br>recién armada</h2><div class="duo">
+<div><h3>Dónde estamos</h3><p class="dir">Calle de la Plancha 7, esquina con Molino, Centro</p><p style="margin:18px 0 24px">Hay barra frente a la cocina, mesas en la terraza y estacionamiento para bicis. No tomamos reservaciones.</p><p>Teléfono y WhatsApp: <b class="num">555 010 0777</b></p></div>
+<div><h3>Horario</h3><ul id="hrs"></ul></div></div></div></section>
+<footer><div class="in"><b>Siete Capas</b><span>Sitio de muestra: marca, precios y dirección son ficticios.</span><a href="#inicio">Volver a armarla</a></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(420px,100vw);max-width:none;background:none;color:#111;overflow:visible}
+dialog::backdrop{background:rgb(0 0 0/.7)}dialog[open]{animation:sale .28s ease-out}@keyframes sale{from{transform:translateY(-100%)}}
+.tk{background:#fff;max-height:calc(100dvh - 20px);overflow:auto;padding:22px 24px 34px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.tk header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #111;padding-bottom:10px}.tk h2{font-size:28px}
+#its li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px dashed #777}#its small{font-size:14px;color:#444;grid-column:1/-1}
+.q{display:flex;align-items:center;gap:4px}.q button{width:44px;min-height:44px;background:#eee;font-size:20px;padding:0}.q span{min-width:28px;text-align:center}
+.sum{display:flex;justify-content:space-between;font:900 28px/1 var(--disp);padding:18px 0}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="tk"><header><h2 id="dt">Tu pedido</h2><button id="cls" type="button" style="padding:0 12px">Cerrar</button></header><ul id="its"></ul><div id="pie"><div class="sum"><span>Total</span><span class="num" id="sum"></span></div><button class="btn" id="copy" type="button" style="width:100%;--b:#111">Copiar pedido</button><p id="cmsg" role="status" style="font-size:15px;margin-top:12px">Cópialo y mándalo por WhatsApp al 555 010 0777.</p></div></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- Ilustraciones por capas: el menú y el armador usan los mismos dibujos ---------- */
+// h = cuánto sube la pila; d = dibujo con origen en la base de la capa (y negativa hacia arriba)
+const K={
+ base:{h:34,d:'<path d="M22-34H238V-22Q238 0 206 0H54Q22 0 22-22Z" fill="#c9722b"/><path d="M22-34H238V-27H22Z" fill="#f6c27e"/>'},
+ lechuga:{n:'Lechuga',p:8,c:'#8fce3c',h:12,d:'<path d="M6-9Q60-17 130-15T254-9V-3q-13.8 26 -27.6 0q-13.8 14 -27.6 0q-13.8 26 -27.6 0q-13.8 14 -27.6 0q-13.8 26 -27.6 0q-13.8 14 -27.6 0q-13.8 26 -27.6 0q-13.8 14 -27.6 0q-13.8 26 -27.6 0Z" fill="#5c9e1f"/><path d="M6-9Q60-17 130-15T254-9q-13.8 17 -27.6 0q-13.8 9 -27.6 0q-13.8 17 -27.6 0q-13.8 9 -27.6 0q-13.8 17 -27.6 0q-13.8 9 -27.6 0q-13.8 17 -27.6 0q-13.8 9 -27.6 0q-13.8 17 -27.6 0Z" fill="#a4dc4e"/>'},
+ tomate:{n:'Tomate',p:10,c:'#ff6a50',h:15,d:'<rect x="26" y="-15" width="112" height="16" rx="7" fill="#a31a0f"/><rect x="122" y="-15" width="112" height="16" rx="7" fill="#d93a26"/><path d="M34-11H128M132-11H226" stroke="#ff8a70" stroke-width="3" stroke-linecap="round"/>'},
+ carne:{n:'Carne de res',p:45,c:'#4a2416',h:32,d:'<path d="M20-16Q18-32 40-32H220Q242-32 240-16T218 1H42Q20 1 20-16Z" fill="#3c1c11"/><path d="M42-27H214" stroke="#74402b" stroke-width="5" stroke-linecap="round"/><path d="M48-10h14M84-15h10M112-8h18M158-14h12M190-9h16" stroke="#1e0b05" stroke-width="5" stroke-linecap="round"/>'},
+ porto:{n:'Portobello',p:35,c:'#a08468',h:28,d:'<path d="M18-6Q26-30 130-30T242-6Q242 1 232 1H28Q18 1 18-6Z" fill="#7d6049"/><path d="M42-15Q70-24 130-24" stroke="#b39579" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M24-2H236" stroke="#3f2c1f" stroke-width="5"/>'},
+ queso:{n:'Queso',p:15,c:'#ffb419',h:9,d:'<path d="M16-9H244V0L214 3 176 3 132 30 92 3 50 3 34 14 16 0Z" fill="#f59a00"/><path d="M16-9H244V-4H16Z" fill="#ffd769"/>'},
+ cebolla:{n:'Cebolla morada',p:8,c:'#e9b9e4',h:13,d:'<rect x="24" y="-13" width="118" height="8" rx="4" fill="#8c2f7b"/><rect x="116" y="-9" width="120" height="8" rx="4" fill="#b04f9f"/><path d="M32-11H134M124-7H228" stroke="#fbe4f8" stroke-width="2.5" stroke-linecap="round"/>'},
+ tocino:{n:'Tocino',p:22,c:'#d9603f',h:13,d:'<path d="M10-6q15-13 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" stroke="#8e2415" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M12-8q15-13 30 0t30 0 30 0 30 0 30 0 30 0 30 0 26 0" stroke="#f3b08f" stroke-width="3" fill="none"/>'},
+ jala:{n:'Jalapeño',p:10,c:'#5fae3a',h:10,d:[40,84,128,172,212].map(x=>`<rect x="${x-15}" y="-10" width="32" height="10" rx="5" fill="#2f7a1f"/><rect x="${x-9}" y="-8" width="20" height="4" rx="2" fill="#c9e88a"/>`).join('')},
+ tapa:{h:78,d:'<path d="M20-8Q20-78 130-78T240-8Q240 0 228 0H32Q20 0 20-8Z" fill="#d9802f"/><path d="M38-26Q50-66 120-69" stroke="#f3b063" stroke-width="9" stroke-linecap="round" fill="none"/>'+[[78,-50],[106,-62],[136,-54],[164,-64],[190,-46],[118,-38],[158,-36],[212,-28],[84,-28]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3.6" fill="#ffe9bd" transform="rotate(${x%50-25} ${x} ${y})"/>`).join('')}
+};
+const stack=(ls,neu=-1)=>{let y=0;const g=ls.map((k,i)=>{const s=`<g style="--i:${i}"><g class="${i===neu?'new':''}" ><g transform="translate(0 ${-y})">${K[k].d}</g></g></g>`;y+=K[k].h;return s}).join('');return{y,g}};
+const burger=ls=>{const{y,g}=stack(ls);return`<svg class="burg" viewBox="0 ${-y} 260 ${y}" aria-hidden="true">${g}</svg>`};
+
+/* ---------- Datos ---------- */
+const M=[
+ {id:'siete',n:'La Siete',p:149,t:'La del inicio: res, queso, lechuga, tomate y cebolla morada.',l:['base','lechuga','tomate','carne','queso','cebolla','tapa']},
+ {id:'doble',n:'La Doble',p:189,t:'Dos carnes y dos quesos. Pide servilletas.',l:['base','lechuga','carne','queso','carne','queso','cebolla','tapa']},
+ {id:'nortena',n:'La Norteña',p:175,t:'Tocino crujiente, jalapeño fresco y queso.',l:['base','tomate','carne','queso','tocino','jala','tapa']},
+ {id:'huerta',n:'La Huerta',p:139,t:'Portobello a la plancha en lugar de carne.',l:['base','lechuga','tomate','porto','queso','cebolla','tapa']}];
+const X=[['papas','Papas a la francesa',55],['papasq','Papas con queso y tocino',89],['aros','Aros de cebolla morada',65],['limon','Limonada mineral',45],['refresco','Refresco de vidrio',35],['malteada','Malteada de vainilla',79]].map(([id,n,p])=>({id,n,p}));
+const H=[['Lunes','Cerrado'],['Martes','13:00 a 22:00'],['Miércoles','13:00 a 22:00'],['Jueves','13:00 a 23:00'],['Viernes','13:00 a 01:00'],['Sábado','13:00 a 01:00'],['Domingo','13:00 a 21:00']];
+const $m=n=>'$'+n.toLocaleString('es-MX');
+$('#line').innerHTML=M.map(b=>`<li><div class="pic">${burger(b.l)}</div><h3>${b.n}</h3><p>${b.t}</p><div class="buy"><b class="num">${$m(b.p)}</b><button class="btn" type="button" data-add="${b.id}" aria-label="Agregar ${b.n}">Agregar</button></div></li>`).join('');
+$('#ext').innerHTML=X.map(b=>`<li><span>${b.n}</span><b class="num">${$m(b.p)}</b><button type="button" data-add="${b.id}" aria-label="Agregar ${b.n}">+</button></li>`).join('');
+const hoy=(new Date().getDay()+6)%7;
+$('#hrs').innerHTML=H.map(([d,h],i)=>`<li class="${i===hoy?'hoy':''}"><span>${d}${i===hoy?', hoy':''}</span><span class="num">${h}</span></li>`).join('');
+
+/* ---------- Pedido ---------- */
+const KEY='siete-capas-pedido';let cart=[];
+try{const c=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(c))cart=c.filter(i=>i&&i.q>0&&i.p>0&&typeof i.n==='string')}catch{}
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const total=()=>cart.reduce((s,i)=>s+i.p*i.q,0);
+function pinta(){
+ try{localStorage.setItem(KEY,JSON.stringify(cart))}catch{}
+ const n=cart.reduce((s,i)=>s+i.q,0);$('#cnt').textContent=n;$('#sum').textContent=$m(total());$('#pie').hidden=!n;
+ $('#its').replaceChildren(...(n?cart.map(i=>{const li=el('li',{},el('b',{textContent:i.n}),el('b',{className:'num',textContent:$m(i.p*i.q)}));
+  if(i.t)li.append(el('small',{textContent:i.t}));
+  const mv=d=>()=>{i.q+=d;if(i.q<1)cart=cart.filter(x=>x!==i);pinta();$('#cls').focus({preventScroll:true})};
+  li.append(el('div',{className:'q'},el('button',{type:'button',textContent:'−',ariaLabel:'Quitar una '+i.n,onclick:mv(-1)}),el('span',{className:'num',textContent:i.q}),el('button',{type:'button',textContent:'+',ariaLabel:'Agregar otra '+i.n,onclick:mv(1)})));return li}):[el('li',{},'Todavía no hay nada. Empieza por La Siete o arma la tuya.')]));
+}
+function suma(it,btn){const e=cart.find(i=>i.id===it.id);e?e.q++:cart.push({...it,q:1});pinta();
+ if(btn){const w=btn.dataset.w??=btn.textContent;btn.textContent=w==='+'?'✓':'Agregada';clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent=w,1200)}
+ if(!calm.matches)$('#ped').animate([{transform:'scale(1)'},{transform:'scale(1.14,.86)'},{transform:'scale(1)'}],{duration:260})}
+addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=[...M,...X].find(x=>x.id===b.dataset.add);suma({id:i.id,n:i.n,p:i.p},b)});
+const dlg=$('#dlg');$('#ped').onclick=()=>dlg.showModal();$('#cls').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+$('#copy').onclick=async()=>{const t='Hola, quiero pedir:\n'+cart.map(i=>`${i.q} x ${i.n}${i.t?` (${i.t})`:''} ${$m(i.p*i.q)}`).join('\n')+`\nTotal: ${$m(total())}`;
+ try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Pedido copiado. Pégalo en WhatsApp: 555 010 0777.'}catch{$('#cmsg').textContent=t}};
+pinta();
+
+/* ---------- Armador ---------- */
+const ING=['carne','porto','queso','tocino','lechuga','tomate','cebolla','jala'],MAX=10;let mia=['lechuga','carne','queso'];
+$('#chips').innerHTML=ING.map(k=>`<button type="button" data-k="${k}" style="--c:${K[k].c}"><i></i><span>${K[k].n}</span><b class="num">$${K[k].p}</b></button>`).join('');
+const precio=()=>69+mia.reduce((s,k)=>s+K[k].p,0);
+function torre(neu){const ls=['base',...mia,'tapa'],{y,g}=stack(ls,neu?ls.length-2:-1),v=Math.max(y,215);
+ $('#torre').innerHTML=`<svg viewBox="0 ${-v} 260 ${v}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${g}</svg>`;
+ $('#torre').setAttribute('aria-label','Tu hamburguesa, de abajo hacia arriba: '+(mia.map(k=>K[k].n).join(', ')||'solo pan'));
+ $('#tot').textContent=$m(precio());$('#undo').disabled=$('#mia').disabled=!mia.length;$$('#chips button').forEach(b=>b.disabled=mia.length>=MAX);
+ $('#msg').textContent=mia.length>=MAX?'Diez ingredientes es el tope. Más alto se cae.':mia.length?'':'Solo hay pan. Agrega al menos un ingrediente.'}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b&&mia.length<MAX){mia.push(b.dataset.k);torre(true)}};
+$('#undo').onclick=()=>{mia.pop();torre()};
+$('#mia').onclick=e=>suma({id:'mia-'+mia.join('-'),n:'La tuya',p:precio(),t:mia.map(k=>K[k].n).join(', ')},e.currentTarget);
+torre();
+
+/* ---------- Escena: el scroll mueve los cuadros del video ---------- */
+const N=158,REST=[0,23,47,68,77,120,157]; // cuadro donde cada capa ya está quieta
+const sec=$('#inicio'),stk=$('.stk'),cv=$('#cv'),cx=cv.getContext('2d'),caps=$$('.cap'),rail=$('#rail'),hint=$('#hint');
+const img=Array(N).fill(null);let W=0,Hh=0,cur=0,dirty=true,act=-1,vivo=true;
+const RL=[['Tapa','#eb9a4c','15px','14px 14px 3px 3px'],['Cebolla','#c878bb','5px'],['Queso','#ffb419','6px'],['Carne','#7a4630','13px'],['Tomate','#f0452f','7px'],['Lechuga','#8fce3c','6px'],['Pan','#c9722b','12px','3px 3px 8px 8px']];
+rail.innerHTML=RL.map(([n,c,h,r])=>`<button type="button" aria-label="${n}" title="${n}" style="--c:${c};--h:${h};--r:${r||'3px'}"><i></i></button>`).join('');
+const rb=[...rail.children].reverse(),largo=()=>sec.offsetHeight-stk.offsetHeight;
+rb.forEach((b,i)=>b.onclick=()=>scrollTo({top:sec.offsetTop+largo()*i/6,behavior:calm.matches?'auto':'smooth'}));
+const carga=(i,src)=>new Promise(r=>{const m=new Image();m.onload=()=>{img[i]=m;dirty=true;r()};m.onerror=r;m.src=src});
+carga(0,'base.webp');
+async function paquete(k,ver){
+ const r=await fetch(`frames-${k}.json`);if(!r.ok)throw Error(r.status);let data;
+ if(ver&&r.body){const rd=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;p.push(value);n+=value.length;hint.textContent=`Calentando la plancha, ${(n/1e6).toFixed(1)} MB`}data=JSON.parse(await new Blob(p).text())}
+ else data=await r.json();
+ await Promise.all(data.map(([i,b])=>carga(i,URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/webp'})))));
+}
+// Primero 1 de cada 8 cuadros, para poder deslizar pronto; luego se rellenan los intermedios.
+(async()=>{try{await paquete(0,true);hint.textContent='Desliza para armarla';for(const k of[1,2,3])await paquete(k)}
+ catch{if(!img[N-1])await carga(N-1,'final.webp');hint.textContent='Desliza para armarla'}})();
+const cerca=f=>{for(let d=0;d<N;d++){if(img[f-d])return img[f-d];if(img[f+d])return img[f+d]}};
+function mide(){W=stk.clientWidth;Hh=stk.clientHeight;const d=Math.min(devicePixelRatio||1,1.75);cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);cx.imageSmoothingQuality='high';dirty=true}
+const ro=new ResizeObserver(mide);ro.observe(stk);
+const io=new IntersectionObserver(e=>{vivo=e[0].isIntersecting;dirty=true});io.observe(sec);
+function dibuja(pos){
+ const i=Math.min(5,Math.floor(pos)),u=pos-i,t=calm.matches?+(u>.5):clamp((u-.2)/.6);
+ const f=Math.round(mix(REST[i],REST[i+1],t)),m=cerca(f);cx.fillStyle='#000';cx.fillRect(0,0,W,Hh);
+ if(m){
+  const ancho=W>=900,z=calm.matches?1:1+.24*clamp(1-Math.abs(pos-4)/.8); // acercamiento al queso
+  const s=(ancho?Math.min(.5*W/820,.98*Hh/768):Math.min(.86*W/820,.56*Hh/768))*z,w=1344*s,h=768*s;
+  const px=ancho?W*(.67-(z-1)*.12):W*.475,py=ancho?Hh*.62:Hh*.41,x=px-672*s,y=py-mix(384,400,(z-1)/.24)*s;
+  cx.drawImage(m,x,y,w,h);
+  const b=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const g=cx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(rx,ry,rw,rh)};
+  const e=w*.17,a=h*mix(.2,.03,clamp((pos-5.3)/.5)),p=h*.2;
+  b(x-1,0,x+e,0,x-2,y-2,e+2,h+4);b(x+w+1,0,x+w-e,0,x+w-e,y-2,e+2,h+4);b(0,y-1,0,y+a,x-2,y-2,w+4,a+2);b(0,y+h+1,0,y+h-p,x-2,y+h-p,w+4,p+3);
+ }
+ for(let k=1;k<9;k++)img[f+k]?.decode?.().catch(()=>{});
+ const n=Math.round(pos);
+ if(n!==act){act=n;caps.forEach((c,k)=>{c.classList.toggle('on',k===n);c.inert=k!==n});rb.forEach((c,k)=>{c.classList.toggle('on',k<=n);k===n?c.setAttribute('aria-current','step'):c.removeAttribute('aria-current')})}
+ hint.style.opacity=pos<.35?1:0;
+ // El título cae alto y angosto, y se aplasta cuando el ingrediente toca la pila
+ if(!calm.matches&&n)caps[n].firstElementChild.style.fontVariationSettings=`"wdth" ${mix(56,130,clamp((pos-n+.5)/.3)).toFixed(0)}`;
+}
+(function loop(){requestAnimationFrame(loop);if(!vivo)return;
+ const meta=clamp((scrollY-sec.offsetTop)/largo())*6,d=meta-cur;
+ if(Math.abs(d)>.0008){cur=calm.matches?meta:cur+d*.16;dirty=true}else if(cur!==meta){cur=meta;dirty=true}
+ if(dirty&&W){dirty=false;dibuja(cur)}
+})();
+}
+</script></body></html>
